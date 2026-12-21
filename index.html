@@ -467,6 +467,30 @@
       margin-top: auto;
     }
 
+    .subprojects {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .subproject-item {
+      background-color: #f7fafc;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px 16px;
+    }
+
+    .subproject-item h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .subproject-item p {
+      font-size: 0.88rem;
+      margin: 0 0 12px 0;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -650,34 +674,70 @@
       <div class="grid-2">
         <div class="card">
           <div>
-            <span class="badge badge-azul">Matemática / Pré-Cálculo e Ensino</span>
-            <h3>Estudo de Funções</h3>
-            <p>
-              Coleção de materiais teóricos e investigativos em LaTeX/PDF e animações em Manim abordando a Definição de
-              Função, Função Quadrática, Função Exponencial, Função Logarítmica e Função Inversa.
-            </p>
-          </div>
-          <div class="card-actions">
-            <a href="https://alexjordane.github.io/Materiais_Funcoes/" class="btn btn-primary">Acessar Página</a>
-            <a href="https://github.com/AlexJordane/Materiais_Funcoes" target="_blank" rel="noopener"
-              class="btn btn-secondary">Repositório</a>
+            <span class="badge badge-azul">Introdução ao Estudo das Funções</span>
+            <h3>Introdução ao Estudo das Funções</h3>
+            <div class="subprojects">
+              <div class="subproject-item">
+                <h4>Estudo de Funções</h4>
+                <p>
+                  Coleção de materiais teóricos e investigativos em LaTeX/PDF e animações em Manim abordando a Definição
+                  de Função, Função Quadrática, Função Exponencial, Função Logarítmica e Função Inversa.
+                </p>
+                <div class="card-actions">
+                  <a href="https://alexjordane.github.io/Materiais_Funcoes/" class="btn btn-primary">Acessar Página</a>
+                  <a href="https://github.com/AlexJordane/Materiais_Funcoes" target="_blank" rel="noopener"
+                    class="btn btn-secondary">Repositório</a>
+                </div>
+              </div>
+
+              <div class="subproject-item">
+                <h4>Criptografia e Funções Inversas</h4>
+                <p>
+                  Material de apoio em PDF/LaTeX, slides de aula e aplicações interativas (Web e Python) da Cifra de
+                  César à Cifra Afim $C(x) = (ax + b) \bmod 26$, com modo manual e chave oculta.
+                </p>
+                <div class="card-actions">
+                  <a href="https://alexjordane.github.io/Criptografia/" class="btn btn-primary">Acessar Página</a>
+                  <a href="https://github.com/AlexJordane/Criptografia" target="_blank" rel="noopener"
+                    class="btn btn-secondary">Repositório</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="card">
           <div>
             <span class="badge badge-azul">Tecnologias Digitais em Educação Matemática</span>
-            <h3>LogoAX — Ambiente Interativo Logo</h3>
-            <p>
-              Ambiente web de aprendizagem e programação geométrica baseado na linguagem Logo (com interpretador
-              Python/Skulpt no navegador), editor de procedimentos (<code>aprenda</code>, <code>repita</code>) e manual
-              em PDF.
-            </p>
-          </div>
-          <div class="card-actions">
-            <a href="https://alexjordane.github.io/LogoAX/" class="btn btn-primary">Abrir página do LogoAX</a>
-            <a href="https://github.com/AlexJordane/LogoAX" target="_blank" rel="noopener"
-              class="btn btn-secondary">Repositório</a>
+            <h3>Tecnologias Digitais em Educação Matemática</h3>
+            <div class="subprojects">
+              <div class="subproject-item">
+                <h4>LogoAX — Ambiente Interativo Logo</h4>
+                <p>
+                  Ambiente web de aprendizagem e programação geométrica baseado na linguagem Logo (com interpretador
+                  Python/Skulpt no navegador), editor de procedimentos (<code>aprenda</code>, <code>repita</code>) e
+                  manual em PDF.
+                </p>
+                <div class="card-actions">
+                  <a href="https://alexjordane.github.io/LogoAX/" class="btn btn-primary">Abrir página do LogoAX</a>
+                  <a href="https://github.com/AlexJordane/LogoAX" target="_blank" rel="noopener"
+                    class="btn btn-secondary">Repositório</a>
+                </div>
+              </div>
+
+              <div class="subproject-item">
+                <h4>Fractais de Sierpinski (Geometria Dinâmica / GeoGebra)</h4>
+                <p>
+                  Roteiro de construção do Triângulo, da Pirâmide (3D) e do Tapete de Sierpinski no GeoGebra utilizando
+                  transformações de homotetia, nivelamento de listas e iteração recursiva.
+                </p>
+                <div class="card-actions">
+                  <a href="https://alexjordane.github.io/Fractais/" class="btn btn-primary">Acessar Página</a>
+                  <a href="https://github.com/AlexJordane/Fractais" target="_blank" rel="noopener"
+                    class="btn btn-secondary">Repositório</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -727,23 +787,6 @@
           </div>
         </div>
 
-        <!-- Criptografia -->
-        <div class="card">
-          <div>
-            <span class="badge badge-roxo">Aritmética Modular e Funções</span>
-            <h3>Criptografia com Funções Afim</h3>
-            <p>
-              Aplicações web interativas e script Python para codificação e decodificação pela Cifra Afim $C(x) = (ax +
-              b) \pmod{26}$, com modo manual e modo com chave oculta.
-            </p>
-          </div>
-          <div class="card-actions">
-            <a href="https://alexjordane.github.io/Criptografia/" class="btn btn-primary">Acessar Página</a>
-            <a href="https://github.com/AlexJordane/Criptografia" target="_blank" rel="noopener"
-              class="btn btn-secondary">GitHub</a>
-          </div>
-        </div>
-
         <!-- Divisibilidade -->
         <div class="card">
           <div>
@@ -775,23 +818,6 @@
             <a href="https://alexjordane.github.io/Espiral_Fibonacci_Razao_Aurea/" class="btn btn-primary">Acessar
               Página</a>
             <a href="https://github.com/AlexJordane/Espiral_Fibonacci_Razao_Aurea" target="_blank" rel="noopener"
-              class="btn btn-secondary">GitHub</a>
-          </div>
-        </div>
-
-        <!-- Fractais -->
-        <div class="card">
-          <div>
-            <span class="badge badge-roxo">Geometria Dinâmica / GeoGebra</span>
-            <h3>Fractais de Sierpinski</h3>
-            <p>
-              Roteiro de construção do Triângulo, da Pirâmide (3D) e do Tapete de Sierpinski no GeoGebra utilizando
-              transformações de homotetia, nivelamento de listas e iteração recursiva.
-            </p>
-          </div>
-          <div class="card-actions">
-            <a href="https://alexjordane.github.io/Fractais/" class="btn btn-primary">Acessar Página</a>
-            <a href="https://github.com/AlexJordane/Fractais" target="_blank" rel="noopener"
               class="btn btn-secondary">GitHub</a>
           </div>
         </div>
