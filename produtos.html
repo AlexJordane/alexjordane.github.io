@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos Educacionais — Prof. Alex Jordane</title>
+
+  <style>
+    :root {
+      --ink: #1a202c;
+      --text: #2d3748;
+      --muted: #4a5568;
+      --light-muted: #718096;
+      --line: #e2e8f0;
+      --border-strong: #cbd5e0;
+      --bg-page: #f7fafc;
+      --bg-soft: #edf2f7;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --teal: #319795;
+      --teal-hover: #285e61;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 1040px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 40px 38px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cabeçalho Padrão */
+    .header-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-logos img {
+      max-height: 64px;
+      width: auto;
+    }
+
+    .header-logos img.logo-destaque {
+      max-height: 96px;
+    }
+
+    .instituicao {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .instituicao p {
+      margin: 2px 0;
+    }
+
+    .cursos {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cursos p {
+      margin: 2px 0;
+    }
+
+    .professor {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .professor p {
+      margin: 2px 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    /* Menu Fixo (Sticky) */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      margin-bottom: 30px;
+    }
+
+    .nav-bar {
+      background-color: rgba(237, 242, 247, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Caixa de Resumo / Busca */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+    }
+
+    .toolbar-info {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink);
+      background-color: #ffffff;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    /* Seções por Ano */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      margin-top: 34px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--light-muted);
+      font-weight: 500;
+    }
+
+    .btn-section-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-section-top:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Lista de Cards */
+    .products-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 20px 22px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .badge-azul {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+    }
+
+    .badge-verde {
+      background-color: #e6fffa;
+      color: #285e61;
+    }
+
+    .product-card h3 {
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .product-authors {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .product-authors strong {
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background-color: var(--bg-soft);
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    /* Botão Flutuante Voltar ao Topo */
+    .floating-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(43, 108, 176, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .floating-top-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Rodapé Padrão */
+    .footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--light-muted);
+    }
+
+    .footer img {
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links-list {
+        justify-content: center;
+      }
+
+      .nav-link-back {
+        text-align: center;
+      }
+
+      .search-input {
+        max-width: 100%;
+      }
+
+      .floating-top-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body id="topo">
+
+  <div class="container">
+    <!-- Cabeçalho Padrão -->
+    <div class="header-logos">
+      <img src="Limat.jpeg" alt="Limat" class="logo-destaque">
+      <img src="ifes.png" alt="Instituto Federal do Espírito Santo">
+      <img src="Educimat.png" alt="Educimat" class="logo-destaque">
+    </div>
+
+    <div class="instituicao">
+      <p>Instituto Federal do Espírito Santo</p>
+    </div>
+
+    <div class="cursos">
+      <p>Licenciatura em Matemática &bull; Educimat</p>
+    </div>
+
+    <div class="professor">
+      <p>Professor Alex Jordane</p>
+    </div>
+
+    <h1>Produtos Educacionais e Materiais Didáticos</h1>
+    <p class="subtitulo">Produções técnicas, e-books, jogos e recursos instrucionais desenvolvidos a partir de 2021</p>
+
+    <!-- Menu Fixo (Sticky) -->
+    <div class="sticky-nav-wrapper">
+      <nav class="nav-bar" aria-label="Navegação de Produtos Educacionais">
+        <a href="index.html#producoes" class="nav-link nav-link-back">&larr; Voltar ao Portal</a>
+        <div class="nav-links-list">
+          <a href="#ano-2026" class="nav-link">2026</a>
+          <a href="#ano-2025" class="nav-link">2025</a>
+          <a href="#ano-2024" class="nav-link">2024</a>
+          <a href="#ano-2023" class="nav-link">2023</a>
+          <a href="#ano-2022" class="nav-link">2022</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Resumo e Busca -->
+    <div class="toolbar">
+      <div class="toolbar-info">
+        Exibindo <strong id="count-visible">14</strong> de <strong>14</strong> produtos educacionais (2021–2026)
+      </div>
+      <input type="search" id="search-box" class="search-input" placeholder="Filtrar por título, autor ou ano..."
+        aria-label="Filtrar produtos educacionais">
+    </div>
+
+    <!-- 2026 -->
+    <section id="ano-2026" class="year-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>2026</h2>
+          <span class="section-subtitle">3 produtos educacionais</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="products-list">
+        <article class="product-card" data-year="2026">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-verde">Doutorado Profissional - Educimat</span>
+          </div>
+          <h3>Atividade de programação: um encontro com a álgebra</h3>
+          <p class="product-authors"><strong>Autores:</strong> Rúbia Carla Pereira; Alex Jordane; Rony
+            Cláudio de Oliveira Freitas</p>
+          <div class="card-actions">
+            <!-- Ajustar link -->
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8356" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2026">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-verde">Doutorado Profissional - Educimat</span>
+          </div>
+          <h3>Construindo jogos digitais sobre sustentabilidade no Scratch: energia e água</h3>
+          <p class="product-authors"><strong>Autores:</strong> Andressa Solane Moreira Costa; Rony Cláudio de Oliveira
+            Freitas; Alex Jordane</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8744" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2026">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-verde">Doutorado Profissional - Educimat</span>
+          </div>
+          <h3>Matemática e sustentabilidade ambiental combinam: abordando o conceito de função em jogos no Scratch –
+            Livro do Professor</h3>
+          <p class="product-authors"><strong>Autores:</strong> Andressa Solane Moreira Costa; Rony Cláudio de Oliveira
+            Freitas; Alex Jordane</p>
+          <div class="card-actions">
+            <!-- Ajustar link -->
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8922" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2025 -->
+    <section id="ano-2025" class="year-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>2025</h2>
+          <span class="section-subtitle">2 produtos educacionais</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="products-list">
+        <article class="product-card" data-year="2025">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-verde">Mestrado Profissional - Educimat</span>
+          </div>
+          <h3>Desenvolvimento do Pensamento Computacional utilizando tarefas desplugadas</h3>
+          <p class="product-authors"><strong>Autores:</strong> Lézia Cristina Dias dos Santos; Alex Jordane
+          </p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/bitstreams/a16ebec0-ddc1-4c4c-9987-3476b39cd85c/download"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2025">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-verde">Doutorado Profissional - Educimat</span>
+          </div>
+          <h3>Jogos e formação de professores de matemática: aproximações a partir da Teoria Histórico-Cultural</h3>
+          <p class="product-authors"><strong>Autores:</strong> Adriano de Souza Viana; Alex Jordane</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8116" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2024 -->
+    <section id="ano-2024" class="year-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>2024</h2>
+          <span class="section-subtitle">4 produtos educacionais</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="products-list">
+        <article class="product-card" data-year="2024">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-verde">Jogo Educativo</span>
+          </div>
+          <h3>Jogo das Classes</h3>
+          <p class="product-authors"><strong>Autores:</strong> Rúbia Carla Pereira; Alex Jordane</p>
+          <div class="card-actions">
+            <a href="https://educapes.capes.gov.br/handle/capes/869428" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2024">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-verde">Material Didático</span>
+          </div>
+          <h3>Minicurso de Álgebra – Operações com Polinômios</h3>
+          <p class="product-authors"><strong>Autores:</strong> Rúbia Carla Pereira; Alex Jordane; Alex
+            Mofardini Ramos</p>
+          <div class="card-actions">
+            <a href="https://educapes.capes.gov.br/handle/capes/746183" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2024">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-verde">Mestrado Profissional - Educimat</span>
+          </div>
+          <h3>Pensamento Computacional na Matemática: um processo formativo com professores</h3>
+          <p class="product-authors"><strong>Autores:</strong> Carlos Bruno Freitas Baptista; Alex Jordane
+          </p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/4828" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2024">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-verde">Iniciação Científica</span>
+          </div>
+          <h3>Pensamento Matemático e Programação</h3>
+          <p class="product-authors"><strong>Autores:</strong> Jônatas Nunes Pereira Eleutério; Alex Jordane
+          </p>
+          <div class="card-actions">
+            <a href="https://educapes.capes.gov.br/handle/capes/918025" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2023 -->
+    <section id="ano-2023" class="year-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>2023</h2>
+          <span class="section-subtitle">1 produto educacional</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="products-list">
+        <article class="product-card" data-year="2023">
+          <div class="badges-row">
+            <span class="badge badge-azul">2023</span>
+            <span class="badge badge-verde">Mestrado Profissional - Educimat</span>
+          </div>
+          <h3>Pensamento Computacional a partir da programação de aplicativos: uma proposta de formação de professores
+          </h3>
+          <p class="product-authors"><strong>Autores:</strong> Daniel Redinz Mansur; Alex Jordane</p>
+          <div class="card-actions">
+            <a href="https://educapes.capes.gov.br/handle/capes/743733" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2022 -->
+    <section id="ano-2022" class="year-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>2022</h2>
+          <span class="section-subtitle">2 produtos educacionais</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="products-list">
+        <article class="product-card" data-year="2022">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-verde">Mestrado Profissional - Educimat</span>
+          </div>
+          <h3>Formação de Professores: Geometria no Ensino Fundamental – Anos Iniciais</h3>
+          <p class="product-authors"><strong>Autores:</strong> Luciano Fonseca Pinto; Alex Jordane</p>
+          <div class="card-actions">
+            <a href="http://educapes.capes.gov.br/handle/capes/730117" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o material</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-year="2022">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-verde">Mestrado Profissional - Educimat</span>
+          </div>
+          <h3>Pensamento Computacional para Professores de Matemática: Ferramentas de Programação em Bloco</h3>
+          <p class="product-authors"><strong>Autores:</strong> Marcos Paulo Tavares da Silva; Alex Jordane
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      Nenhum produto educacional encontrado para o termo informado.
+    </div>
+
+    <!-- Rodapé Padrão -->
+    <footer class="footer">
+      <p>
+        <strong>Autoria:</strong> Professor Alex Jordane, em colaboração com Inteligência Artificial (Gemini).<br>
+        Esta obra está licenciada sob uma Licença <strong>Creative Commons Atribuição-NãoComercial-SemDerivações 4.0
+          Internacional (CC BY-NC-ND 4.0)</strong>.
+      </p>
+      <p>O compartilhamento e a reprodução deste material são permitidos para fins didáticos, desde que citadas a fonte
+        e a autoria.</p>
+      <img src="CC.png" alt="Licença Creative Commons CC BY-NC-ND 4.0">
+    </footer>
+  </div>
+
+  <!-- Botão Flutuante Voltar ao Topo -->
+  <a href="#topo" id="floating-top-btn" class="floating-top-btn" aria-label="Voltar ao topo da página"
+    title="Voltar ao topo">
+    &uarr;
+  </a>
+
+  <script>
+    // Filtro instantâneo por título, autor ou ano
+    const searchBox = document.getElementById('search-box');
+    const yearSections = document.querySelectorAll('.year-section');
+    const cards = document.querySelectorAll('.product-card');
+    const countVisible = document.getElementById('count-visible');
+    const emptyState = document.getElementById('empty-state');
+
+    function normalizeText(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    searchBox.addEventListener('input', () => {
+      const term = normalizeText(searchBox.value.trim());
+      let visibleTotal = 0;
+
+      yearSections.forEach(section => {
+        const sectionCards = section.querySelectorAll('.product-card');
+        let sectionVisible = 0;
+
+        sectionCards.forEach(card => {
+          const text = normalizeText(card.textContent);
+          const match = !term || text.includes(term);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            sectionVisible++;
+            visibleTotal++;
+          }
+        });
+
+        section.style.display = sectionVisible > 0 ? '' : 'none';
+      });
+
+      countVisible.textContent = visibleTotal;
+      emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+    });
+
+    // Botão flutuante "Voltar ao Topo" e destaque do ano ativo
+    const floatingTopBtn = document.getElementById('floating-top-btn');
+    const yearLinks = document.querySelectorAll('.nav-links-list .nav-link');
+
+    function onScrollUpdate() {
+      if (window.scrollY > 300) {
+        floatingTopBtn.classList.add('visible');
+      } else {
+        floatingTopBtn.classList.remove('visible');
+      }
+
+      let currentId = '';
+      const scrollPos = window.scrollY + 140;
+      yearSections.forEach(sec => {
+        if (sec.style.display !== 'none' && scrollPos >= sec.offsetTop) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      yearLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', onScrollUpdate, { passive: true });
+    onScrollUpdate();
+  </script>
+
+</body>
+
+</html>

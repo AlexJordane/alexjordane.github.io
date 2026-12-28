@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orientações — Prof. Alex Jordane</title>
+
+  <style>
+    :root {
+      --ink: #1a202c;
+      --text: #2d3748;
+      --muted: #4a5568;
+      --light-muted: #718096;
+      --line: #e2e8f0;
+      --border-strong: #cbd5e0;
+      --bg-page: #f7fafc;
+      --bg-soft: #edf2f7;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --teal: #319795;
+      --teal-hover: #285e61;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 1040px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 40px 38px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cabeçalho Padrão */
+    .header-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-logos img {
+      max-height: 64px;
+      width: auto;
+    }
+
+    .header-logos img.logo-destaque {
+      max-height: 96px;
+    }
+
+    .instituicao {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .instituicao p {
+      margin: 2px 0;
+    }
+
+    .cursos {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cursos p {
+      margin: 2px 0;
+    }
+
+    .professor {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .professor p {
+      margin: 2px 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    /* Menu Fixo (Sticky) */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      margin-bottom: 26px;
+    }
+
+    .nav-bar {
+      background-color: rgba(237, 242, 247, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Caixa de Resumo, Busca e Filtros */
+    .toolbar {
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-info {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink);
+      background-color: #ffffff;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Seções */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      margin-top: 36px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--light-muted);
+      font-weight: 500;
+    }
+
+    .btn-section-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-section-top:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Lista de Cards */
+    .orient-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .orient-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 18px 22px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .orient-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .badge-azul {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+    }
+
+    .badge-verde {
+      background-color: #e6fffa;
+      color: #285e61;
+    }
+
+    .badge-roxo {
+      background-color: #faf5ff;
+      color: #6b46c1;
+    }
+
+    .badge-laranja {
+      background-color: #fffaf0;
+      color: #c05621;
+    }
+
+    .badge-amber {
+      background-color: #fefcbf;
+      color: #975a16;
+    }
+
+    .badge-indigo {
+      background-color: #ebf4ff;
+      color: #3c366b;
+    }
+
+    .badge-teal {
+      background-color: #e6fffa;
+      color: #2c7a7b;
+    }
+
+    .badge-cinza {
+      background-color: var(--bg-soft);
+      color: var(--muted);
+    }
+
+    .orient-card h3 {
+      font-size: 1.08rem;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .orient-meta {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .orient-meta strong {
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background-color: var(--bg-soft);
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    /* Botão Flutuante Voltar ao Topo */
+    .floating-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(43, 108, 176, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .floating-top-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Rodapé Padrão */
+    .footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--light-muted);
+    }
+
+    .footer img {
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links-list {
+        justify-content: center;
+      }
+
+      .nav-link-back {
+        text-align: center;
+      }
+
+      .search-input {
+        max-width: 100%;
+      }
+
+      .floating-top-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body id="topo">
+
+  <div class="container">
+    <!-- Cabeçalho Padrão -->
+    <div class="header-logos">
+      <img src="Limat.jpeg" alt="Limat" class="logo-destaque">
+      <img src="ifes.png" alt="Instituto Federal do Espírito Santo">
+      <img src="Educimat.png" alt="Educimat" class="logo-destaque">
+    </div>
+
+    <div class="instituicao">
+      <p>Instituto Federal do Espírito Santo</p>
+    </div>
+
+    <div class="cursos">
+      <p>Licenciatura em Matemática &bull; Educimat</p>
+    </div>
+
+    <div class="professor">
+      <p>Professor Alex Jordane</p>
+    </div>
+
+    <h1>Orientações Acadêmicas</h1>
+    <p class="subtitulo">Orientações e supervisões em andamento e concluídas (Pós-Doutorado, Doutorado, Mestrado,
+      Especialização, Graduação, IC e PIBID)</p>
+
+    <!-- Menu Fixo (Sticky) -->
+    <div class="sticky-nav-wrapper">
+      <nav class="nav-bar" aria-label="Navegação de Orientações">
+        <a href="index.html#producoes" class="nav-link nav-link-back">&larr; Voltar ao Portal</a>
+        <div class="nav-links-list">
+          <a href="#em-andamento" class="nav-link">⏳ Em Andamento (6)</a>
+          <a href="#concluidas" class="nav-link">🎓 Concluídas (80)</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Resumo, Busca e Filtros por Nível -->
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <div class="toolbar-info">
+          Exibindo <strong id="count-visible">86</strong> de <strong>86</strong>
+          orientações
+        </div>
+        <input type="search" id="search-box" class="search-input"
+          placeholder="Filtrar por orientando, título, curso ou ano..." aria-label="Filtrar orientações">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filtrar por nível">
+        <button type="button" class="filter-btn active" data-filter="all">Todas (86)</button>
+        <button type="button" class="filter-btn" data-filter="posdoc">Pós-Doutorado (1)</button>
+        <button type="button" class="filter-btn" data-filter="doutorado">Doutorado (6)</button>
+        <button type="button" class="filter-btn" data-filter="mestrado">Mestrado (25)</button>
+        <button type="button" class="filter-btn" data-filter="especializacao">Especialização (9)</button>
+        <button type="button" class="filter-btn" data-filter="tcc">TCC Graduação (17)</button>
+        <button type="button" class="filter-btn" data-filter="ic">Iniciação Científica (10)</button>
+        <button type="button" class="filter-btn" data-filter="outras">PIBID / Outras (18)</button>
+      </div>
+    </div>
+
+    <!-- 1. ORIENTAÇÕES EM ANDAMENTO -->
+    <section id="em-andamento" class="orient-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Orientações em Andamento</h2>
+          <span class="section-subtitle">6 orientações</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="orient-list">
+        <article class="orient-card" data-level="mestrado" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2026</span>
+            <span class="badge badge-verde">Mestrado</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>A proposta de ensino sobre proporcionalidade a partir da reparação histórica da representação do mapa
+            mundi: uma modelagem mediada pela atividade de programação em Python</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jônatas Nunes Pereira Eleutério</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2026</span>
+            <span class="badge badge-verde">Mestrado</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>Uma proposta de ensino e aprendizagem de geometria não euclidiana mediada pela atividade de programação em
+            Python: Um estudo sobre sistemas de navegação</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Sandro Salatiel Brasileiro</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2026</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>Programação em blocos concretos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Guilherme Soares Prado</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2026</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>O desenvolvimento do Pensamento Matemático por meio da programação com alunos jovens e adultos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Kethelen Sarges</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="doutorado" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2024</span>
+            <span class="badge badge-roxo">Doutorado</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>Investigações na Aprendizagem em Matemática no Ensino Fundamental: Uma proposta para o desenvolvimento do
+            Pensamento Algébrico em Atividade por meio de tecnologias digitais</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jussanã Gomes dos Santos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Doutorado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="doutorado" data-status="andamento">
+          <div class="badges-row">
+            <span class="badge badge-azul">Início: 2024</span>
+            <span class="badge badge-roxo">Doutorado</span>
+            <span class="badge badge-amber">Em andamento</span>
+          </div>
+          <h3>O Ensino de Estatística mediado pela programação: Potencialidades e desafios sob a perspectiva da Teoria
+            da Aprendizagem Expansiva</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Laiana Meneguelli</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Doutorado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ORIENTAÇÕES CONCLUÍDAS -->
+    <section id="concluidas" class="orient-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Orientações Concluídas</h2>
+          <span class="section-subtitle">80 orientações (2007–2026, mais recentes primeiro)</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="orient-list">
+        <article class="orient-card" data-level="doutorado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-roxo">Doutorado</span>
+            <span class="badge badge-cinza">Coorientação</span>
+          </div>
+          <h3>Uma Proposta Pedagógica envolvendo o Conceito de Função: construção de jogos digitais no Ensino Médio por
+            meio de uma Abordagem Investigativa</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Andressa Solane Moreira Costa</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Doutorado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8523" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Impactos da programação no desenvolvimento do Pensamento Algébrico: Um estudo com alunos do Ensino Médio
+          </h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Lorena Piza Arndt</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <!-- <div class="card-actions">
+            <a href="http://" target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div> -->
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Práticas pedagógicas para o desenvolvimento do pensamento algébrico nos anos iniciais do Ensino
+            Fundamental: contribuições de uma experiência formativa com professoras</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Samuel Souza Vaz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e
+            Matemática &mdash; Ifes</p>
+          <!-- <div class="card-actions">
+            <a href="http://" target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div> -->
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Pensamento Algébrico e Atividade de programação: uma proposta com o jogo NIM e a Linguagem de Programação
+            Falada na Licenciatura em Matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Lucas Elias da Costa Barcelos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <!-- <div class="card-actions">
+            <a href="http://" target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div> -->
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2026</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Algeplan: potencialidades para o desenvolvimento do Pensamento Algébrico por alunos do Ensino Fundamental
+          </h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Walyson Roela Libardi</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <!-- <div class="card-actions">
+            <a href="http://" target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div> -->
+        </article>
+
+        <article class="orient-card" data-level="posdoc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-indigo">Pós-Doutorado</span>
+          </div>
+          <h3>Supervisão de Pós-Doutorado</h3>
+          <p class="orient-meta"><strong>Supervisionado(a):</strong> Rafael Castro Rabelo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Educimat - Programa de Pós-Graduação em Educação
+            em Ciências e Matemática - Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="doutorado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-roxo">Doutorado</span>
+          </div>
+          <h3>O jogo e seu papel no desenvolvimento psíquico da pessoa humana: Uma formação docente de Matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Adriano de Souza Viana</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Doutorado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/7509" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="doutorado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-roxo">Doutorado</span>
+          </div>
+          <h3>A Atividade de programação no desenvolvimento do Pensamento Algébrico: Uma proposta de Ensino e
+            Aprendizagem por problematização</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Rúbia Carla Pereira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Doutorado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8258" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Minecraft Education e desenvolvimento do Pensamento Algébrico: Uma abordagem prática com alunos do 6° ano
+            do Ensino Fundamental</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Kleber Rogeres Monteiro Junior</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e
+            Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/8831" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Desenvolvimento do Pensamento Computacional por meio de um processo formativo com professores de
+            Matemática do Ensino Médio utilizando tarefas desplugadas</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Lézia Cristina Dias dos Santos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/7964" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2025</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>O uso de jogos como ferramentas de ensino: experiências com os jogos al-jabr!, estaticartas e
+            probabilidados no ensino de matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Eric Rodrigues Teixeira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/7267" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Pensamento Computacional e Teoria da Atividade: uma proposta de formação continuada com professores de
+            Matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Carlos Bruno Freitas Baptista</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/4885" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Educação matemática financeira para a EJA: os juros compostos e a liberdade financeira</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Eduardo Gomes Basílio</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/5579" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Os pilares do pensamento computacional e do pensamento algébrico</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Josias Dioni Bravim</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/5525" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2024</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Desenvolvimento do pensamento computacional em atividade de programação a partir da plataforma Thunkable:
+            uma proposta fundamentada na Teoria Histórico-Cultural da Atividade</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jônatas Nunes Pereira Eleutério</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/5558" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2023</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Uma proposta de formação de professores que ensinam Matemática para desenvolvimento do pensamento
+            computacional</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Daniel Redinz Mansur</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/1742" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2023</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Robótica educacional: uma análise sobre sua contribuição na conceituação de ângulos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Helionardo Thomaz Alves Lourenço</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/3791" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2023</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Utilização do software GeoGebra no processo de ensinoaprendizagem de funções polinomiais do primeiro grau
+            em turma do 9º ano do ensino fundamental</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luan Mendes Schunck</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/3998" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Discutindo Conceitos Geométricos em Oficina de Formação Continuada com Professores dos Anos Iniciais do
+            Ensino Fundamental</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luciano Fonseca Pinto</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Pensamento Computacional na Formação Continuada de Professores de Matemática: sob a Perspectiva
+            Histórico-Cultural</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Marcos Paulo Tavares da Silva</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Cubra doze da multiplicação: um jogo pedagógico utilizado como ferramenta de auxílio no
+            ensino-aprendizagem de números inteiros</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Carlos André Muniz de Oliveira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/3831" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Desenvolvimento do pensamento computacional nas aulas de matemática: uma pesquisa bibliográfica para
+            elaboração de sequência didática utilizando como ferramenta o Arduíno</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Daniel Redinz Mansur</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/1742" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Uma proposta de ensino de função seno utilizando o Geogebra no ensino médio</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Waldiléria Silva Viana</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/2606" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>Pesquisa e elaboração de Material Didático para o desenvolvimento do Pensamento Matemático Avançado por
+            meio da Atividade de Programação no Software Thunkable</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jônatas Nunes Pereira Eleutério</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2022</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>Estudo, comparação e análise dos dados de pesquisa sobre do Pensamento Matemático Avançado por meio da
+            Atividade de Programação</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Samuel Souza Vaz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="doutorado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-roxo">Doutorado</span>
+            <span class="badge badge-cinza">Coorientação</span>
+          </div>
+          <h3>Educação Matemática na Educação Profissional e Tecnológica: contribuições para uma formação integral em
+            resistência à precarização do trabalho</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Lauro Chagas e Sá</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Programa de Pós-Graduação em Ensino de Matemática
+            (PEMAT) &mdash; UFRJ</p>
+          <div class="card-actions">
+            <a href="https://pemat.im.ufrj.br/producao-cientifica/teses/102-2021/338-educacao-matematica-na-educacao-profissional-e-tecnologica-contribuicoes-para-uma-formacao-integral-em-resistencia-a-precarizacao-do-trabalho"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>A literacia e o mundo do trabalho no processo de alfabetização da Educação de Jovens e Adultos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Fernanda Alves Nobre</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação Profissional e Tecnológica
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/971" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Processo formativo de professores dos anos iniciais como mobilizador de conhecimentos relativos ao sistema
+            de numeração decimal</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Glauciony Espiridon</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/2102" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>Pesquisa e elaboração de Material Didático para o desenvolvimento do Pensamento Matemático Avançado por
+            meio da Atividade de Programação no Software Thunkable</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jônatas Nunes Pereira Eleutério</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>(ICJr) Pesquisa e elaboração de jogos e aplicativos para dispositivos móveis envolvendo o pensamento
+            combinatório</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Mateus Robers Amaral</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>Estudo, comparação e análise dos dados de pesquisa sobre do Pensamento Matemático Avançado por meio da
+            Atividade de Programação</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Samuel Souza Vaz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Anni Karein Rossini</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Arthur Gomes Amorim</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Caroline Reis Lima</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Daniel dos Santos Gonçalves Cruz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Deiverson Rodrigues dos Santos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Eliane Domingos de Jesus</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Esthefany Rabello Macedo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Guilherme Escarpini Helmer</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jhenifer da Vitoria Santos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jorge Wadley Saraiva Pinto</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> João Victor Nunes Gomes Duarte</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jéssica Meneguelli dos Santos</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jônatas Nunes Pereira Eleutério</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Leandro Macedo de Jesus</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Marcelly Victoria Caldeira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Marcos Morais do Prado</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Mayanne Loren Alves de Azevedo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="outras" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2021</span>
+            <span class="badge badge-cinza">PIBID / Outras</span>
+          </div>
+          <h3>Programa Institucional de Iniciação à Docência</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Thainá Theodoro Machado</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2020</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Oficina pedagógica sobre leitura: Um processo de formação de professores da Educação Profissional e
+            Tecnológica numa perspectiva interacionista de leitura</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Gerson Cabral de Oliveira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação Profissional e Tecnológica
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/1041" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2020</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>As adversidades no Ensino de Geometria plana e o software GeoGebra: Uma proposta de formação continuada
+            para os professores de Matemática do Ensino Fundamental II</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Ramon Volpasso Crescencio</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/4397" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2020</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>O desenvolvimento do pensamento matemático com base no pensamento computacional</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Samuel Souza Vaz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2019</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>A pesquisa como princípio educativo: contribuições para a formação profissional de alunos do curso técnico
+            de Guia de Turismo/Proeja</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Adão José Bourguignon Vedova</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação Profissional e Tecnológica
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=10517846"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2019</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Contribuições de um material didático de Estatística para a integração curricular em um curso Técnico de
+            Guia de Turismo do PROEJA</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Delita Ferrari Miranda</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2019</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Ensino de Matemática a distância na perspectiva de resolução de problemas</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Maurício Valentin Júnior</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2018</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Caminhos para a integração entre as disciplinas técnicas e a matemática no curso Técnico de Segurança do
+            Trabalho Integrado com Ensino Médio de Jovens e Adultos do Ifes-Vitória</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Ana Ligia Oliveira Teixeira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&amp;id_trabalho=6406779"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2018</span>
+            <span class="badge badge-verde">Mestrado</span>
+            <span class="badge badge-cinza">Coorientação</span>
+          </div>
+          <h3>Percepção da criticidade financeira de alunos do ensino médio sob a ótica da educação matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Anderson José Silva</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&amp;id_trabalho=6379332"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2018</span>
+            <span class="badge badge-verde">Mestrado</span>
+            <span class="badge badge-cinza">Coorientação</span>
+          </div>
+          <h3>Educação financeira no Ensino Médio: contribuições da educação matemática crítica</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Flávia Arlete Lovatti</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&amp;id_trabalho=6319530"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2018</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Uma proposta de material didático para o ensino de números negativos no proeja: contribuições de uma
+            pedagogia libertadora</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Jéssica Monteiro Falquetto</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&amp;id_trabalho=5507374"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2017</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Aspectos da prática docente mobilizados por professores de matemática em processos de formação continuada
+            no planejamento coletivo</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luciene Torezani Alves</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&amp;id_trabalho=5268666"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2017</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Mobilização de Saberes de Licenciandos ao Utilizarem o GeoGebra</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Wanessa Coelho Badke</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=4998754"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2017</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Saberes das Paneleiras de Goiabeiras: Aproximações entre a Educação Matemática e a Educação de Jovens e
+            Adultos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Zilda Teles da Silva Amparo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/261" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2016</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Explorando o uso do tablet/smartphone com professores em formação inicial: uma experiência direcionada
+            para o ensino de matemática</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Maria Edwirgem Ribeiro da Silva</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=4698015"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2016</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>A Matemática com ênfase em Estatística no Ensino Fundamental e Ensino Médio da EJA</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Eunice da Silva Fazolo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2015</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>Cenários futuros sobre as culturas docentes: um estudo sobre a livre colaboração</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Marciano de Almeida Vieira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://repositorio.ifes.edu.br/handle/123456789/212" target="_blank" rel="noopener"
+              class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2015</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>O PIBID/IFES em Matemática e a formação inicial docente: saberes construídos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luciano Fonseca Pinto</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="mestrado" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2014</span>
+            <span class="badge badge-verde">Mestrado</span>
+          </div>
+          <h3>O Olhar da Educação Profissional na Perspectiva da Educação Matemática: uma Colaboração na Construção do
+            Material Didático da EJA</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Júlio Cezar Págio</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Mestrado em Educação em Ciências e Matemática
+            &mdash; Ifes</p>
+          <div class="card-actions">
+            <a href="https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=1523916"
+              target="_blank" rel="noopener" class="btn btn-primary">Acessar o trabalho</a>
+          </div>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2012</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>Reflexões sobre a aprendizagem da matemática no ensino médio/EJA, ne escola estadual &quot;Frei Afonso
+            Maria Jordá&quot; de Aimorés/MG: o que dizem os alunos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Regilaine Salomão da Silva</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2011</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>A abordagem metodológica centrada em resolução de problemas: Um olhar sobre essa prática no PROEJA/Ifes
+          </h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Lúcia Helena Alves Ribeiro Chrisóstomo</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2011</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>Desafios do professor de Geografia na Educação de Jovens e Adultos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Marcela da Silva Pereira Ramalho</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2011</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>Experiências de alunos do PROEJA: uma possibilidade de inclusão</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Camila dos Santos de Souza</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2010</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>Proposta de Projeto de Laboratório de Ensino de Matemática para o PROEJA Ifes</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Arquimedes Ximenes</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2010</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>A formação em serviço do educador da EJA com vistas à diversidade do educando</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Herika Soares Cerqueira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2010</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>Reflexões sobre o papel do pedagogo no PROEJA</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luciane Serrate Pacheco Bacheti</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="ic" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2010</span>
+            <span class="badge badge-laranja">Iniciação Científica</span>
+          </div>
+          <h3>A constituição do currículo de matemática em um curso integrado do PROEJA</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Luciene da Silva</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2009</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>Dificuldades encontradas no ensino-aprendizagem de Matemática na EJA: percepção do professor</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Eronete Maria Pereira Maia</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="especializacao" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2009</span>
+            <span class="badge badge-teal">Especialização</span>
+          </div>
+          <h3>A formação continuada e a prática pedagógica do professor no PROEJA no CFETES de Colatina-ES</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Reginaldo Dionízio da Paz</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Especialização em PROEJA &mdash; Ifes</p>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2007</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>As dificuldades de ensino e aprendizagem das demonstrações geométricas no ensino fundamental</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Armando Jales, Gislaine Gomes e Luciana Duarte</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Centro
+            Universitário de Belo Horizonte</p>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2007</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>Dificuldades na aprendizagem dos números negativos</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Carlos Roberto da Silva Siqueira</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Centro
+            Universitário de Belo Horizonte</p>
+        </article>
+
+        <article class="orient-card" data-level="tcc" data-status="concluida">
+          <div class="badges-row">
+            <span class="badge badge-azul">2007</span>
+            <span class="badge badge-azul">TCC (Graduação)</span>
+          </div>
+          <h3>O uso do software GeoGebra como ferramenta na construção do conhecimento matemático</h3>
+          <p class="orient-meta"><strong>Orientando(a):</strong> Danielle Leonel Menezes</p>
+          <p class="orient-meta"><strong>Instituição / Curso:</strong> Licenciatura em Matemática &mdash; Centro
+            Universitário de Belo Horizonte</p>
+        </article>
+      </div>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      Nenhuma orientação encontrada para o filtro ou termo informado.
+    </div>
+
+    <!-- Rodapé Padrão -->
+    <footer class="footer">
+      <p>
+        <strong>Autoria:</strong> Professor Alex Jordane, em colaboração com Inteligência Artificial (Gemini).<br>
+        Esta obra está licenciada sob uma Licença <strong>Creative Commons Atribuição-NãoComercial-SemDerivações 4.0
+          Internacional (CC BY-NC-ND 4.0)</strong>.
+      </p>
+      <p>O compartilhamento e a reprodução deste material são permitidos para fins didáticos, desde que citadas a fonte
+        e a autoria.</p>
+      <img src="CC.png" alt="Licença Creative Commons CC BY-NC-ND 4.0">
+    </footer>
+  </div>
+
+  <!-- Botão Flutuante Voltar ao Topo -->
+  <a href="#topo" id="floating-top-btn" class="floating-top-btn" aria-label="Voltar ao topo da página"
+    title="Voltar ao topo">
+    &uarr;
+  </a>
+
+  <script>
+    const searchBox = document.getElementById('search-box');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.orient-section');
+    const countVisible = document.getElementById('count-visible');
+    const emptyState = document.getElementById('empty-state');
+
+    let currentLevel = 'all';
+
+    function normalizeText(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function applyFilters() {
+      const term = normalizeText(searchBox.value.trim());
+      let visibleTotal = 0;
+
+      sections.forEach(section => {
+        const cards = section.querySelectorAll('.orient-card');
+        let sectionVisible = 0;
+
+        cards.forEach(card => {
+          const levelMatch = currentLevel === 'all' || card.dataset.level === currentLevel;
+          const textMatch = !term || normalizeText(card.textContent).includes(term);
+          const show = levelMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) {
+            sectionVisible++;
+            visibleTotal++;
+          }
+        });
+
+        section.style.display = sectionVisible > 0 ? '' : 'none';
+      });
+
+      countVisible.textContent = visibleTotal;
+      emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+    }
+
+    searchBox.addEventListener('input', applyFilters);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLevel = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    // Botão flutuante "Voltar ao Topo" e destaque da seção ativa
+    const floatingTopBtn = document.getElementById('floating-top-btn');
+    const navLinks = document.querySelectorAll('.nav-links-list .nav-link');
+
+    function onScrollUpdate() {
+      if (window.scrollY > 300) {
+        floatingTopBtn.classList.add('visible');
+      } else {
+        floatingTopBtn.classList.remove('visible');
+      }
+
+      let currentId = '';
+      const scrollPos = window.scrollY + 140;
+      sections.forEach(sec => {
+        if (sec.style.display !== 'none' && scrollPos >= sec.offsetTop) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', onScrollUpdate, { passive: true });
+    onScrollUpdate();
+  </script>
+
+</body>
+
+</html>

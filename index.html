@@ -345,6 +345,41 @@
       margin-bottom: 28px;
     }
 
+    .about-profile {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .about-photo {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      flex-shrink: 0;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .about-text a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--primary);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .about-text a:hover {
+      color: var(--primary-hover);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary-hover);
+    }
+
     .about-box p {
       margin: 0 0 12px 0;
       font-size: 0.98rem;
@@ -357,8 +392,16 @@
     .about-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .about-links .btn {
+      white-space: nowrap;
     }
 
     /* Grids de Cards */
@@ -378,12 +421,31 @@
       .grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .about-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 640px) {
 
       .grid-2,
       .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .about-profile {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .about-photo {
+        width: 128px;
+        height: 128px;
+      }
+
+      .about-links {
         grid-template-columns: 1fr;
       }
 
@@ -452,6 +514,88 @@
       font-size: 1.15rem;
       margin: 0 0 8px 0;
       color: var(--ink);
+    }
+
+    .card h3 a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--primary);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .card h3 a:hover {
+      color: var(--primary-hover);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary-hover);
+    }
+
+    .research-group-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .research-group-logo-wrap {
+      flex: 0 0 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .research-group-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .research-group-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .research-group-meta {
+      margin: 0 0 16px 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .research-group-meta li {
+      margin-bottom: 4px;
+    }
+
+    .research-group-meta strong {
+      color: var(--text);
+    }
+
+    .research-group-meta a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--primary);
+    }
+
+    .research-group-meta a:hover {
+      color: var(--primary-hover);
+      border-bottom-style: solid;
+    }
+
+    @media (max-width: 780px) {
+      .research-group-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .research-group-logo-wrap {
+        flex: none;
+        max-width: 280px;
+        margin: 0 auto;
+      }
     }
 
     .card p {
@@ -591,6 +735,7 @@
         <div class="nav-links-list" id="nav-links">
           <a href="#sobre" class="nav-link">👤 Sobre Mim</a>
           <a href="#cursos" class="nav-link">🎓 Cursos</a>
+          <a href="#grupo-pesquisa" class="nav-link">🔬 Grupo de Pesquisa</a>
           <a href="#disciplinas" class="nav-link">📚 Por Disciplina</a>
           <a href="#temas" class="nav-link">📐 Por Temas</a>
           <a href="#jogos" class="nav-link">🎲 Jogos Online</a>
@@ -610,17 +755,38 @@
         <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
       </div>
       <div class="about-box">
-        <p>
-          Sou o <strong>Professor Alex Jordane</strong>, docente do <strong>Instituto Federal do Espírito Santo
-            (Ifes)</strong>, atuando no curso de <strong>Licenciatura em Matemática (Limat)</strong> e no
-          <strong>Programa de Pós-Graduação em Educação em Ciências e Matemática (Educimat)</strong>.
-        </p>
-        <p>
-          Este espaço reúne materiais teóricos e metodológicos, roteiros investigativos, animações matemáticas
-          interativas (Manim, GeoGebra, HTML5/JS) e aplicações desenvolvidas para apoiar o ensino e a aprendizagem de
-          Matemática na Educação Básica, na formação inicial e continuada de professores e na pós-graduação.
-        </p>
+        <div class="about-profile">
+          <img src="Perfil.jpg" alt="Foto de perfil do Professor Alex Jordane" class="about-photo">
+          <div class="about-text">
+            <p>
+              Sou o <strong>Professor Alex Jordane</strong>, docente do <a href="https://ifes.edu.br/" target="_blank"
+                rel="noopener"><strong>Instituto Federal do Espírito Santo (Ifes)</strong></a>, atuando no curso de
+              <strong>Licenciatura em Matemática (Limat)</strong> e no <a href="https://educimat.ifes.edu.br/"
+                target="_blank" rel="noopener"><strong>Programa de Pós-Graduação em Educação em Ciências e Matemática
+                  (Educimat)</strong></a>. Atualmente, sou líder do grupo de pesquisa <a
+                href="http://dgp.cnpq.br/dgp/espelhogrupo/9193060677772817" target="_blank"
+                rel="noopener"><strong>EMaTeD</strong></a>.
+            </p>
+            <p>
+              Este espaço reúne materiais teóricos e metodológicos, roteiros investigativos, animações matemáticas
+              interativas (Manim, GeoGebra, HTML5/JS) e aplicações desenvolvidas para apoiar o ensino e a aprendizagem
+              de
+              Matemática na Educação Básica, na formação inicial e continuada de professores e na pós-graduação.
+            </p>
+          </div>
+        </div>
         <div class="about-links">
+          <a href="https://busca-cv-lattes.cnpq.br/curriculo/4757448370149537" target="_blank" rel="noopener"
+            class="btn btn-primary">
+            📄 Currículo Lattes
+          </a>
+          <a href="https://orcid.org/0000-0001-8666-3275" target="_blank" rel="noopener" class="btn btn-primary">
+            🆔 ORCID
+          </a>
+          <a href="http://dgp.cnpq.br/dgp/espelhogrupo/9193060677772817" target="_blank" rel="noopener"
+            class="btn btn-primary">
+            🔬 Grupo de Pesquisa EMaTeD
+          </a>
           <a href="https://github.com/AlexJordane" target="_blank" rel="noopener" class="btn btn-primary">
             🔗 Perfil no GitHub
           </a>
@@ -652,7 +818,7 @@
         <div class="card">
           <div>
             <span class="badge badge-verde">Pós-Graduação (Mestrado e Doutorado)</span>
-            <h3>Programa Educimat — Ifes</h3>
+            <h3><a href="https://educimat.ifes.edu.br/" target="_blank" rel="noopener">Programa Educimat — Ifes</a></h3>
             <p>
               Programa de Pós-Graduação em Educação em Ciências e Matemática do Ifes, dedicado à pesquisa acadêmica e ao
               desenvolvimento de produtos e processos educacionais voltados à melhoria do ensino.
@@ -662,7 +828,46 @@
       </div>
     </section>
 
-    <!-- 3. PROJETOS POR DISCIPLINA -->
+    <!-- 3. GRUPO DE PESQUISA -->
+    <section id="grupo-pesquisa">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Grupo de Pesquisa</h2>
+          <span class="section-subtitle">Educação Matemática e Tecnologias Digitais — Ifes (CNPq)</span>
+        </div>
+        <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
+      </div>
+      <div class="card research-group-card">
+        <div class="research-group-logo-wrap">
+          <img src="EMaTeD.svg" alt="Logo do Grupo de Pesquisa EMaTeD — Educação Matemática e Tecnologias Digitais"
+            class="research-group-logo">
+        </div>
+        <div class="research-group-content">
+          <span class="badge badge-verde">Certificado pelo CNPq &bull; Desde 2022</span>
+          <h3>EMaTeD — Grupo de Pesquisa em Educação Matemática e Tecnologias Digitais</h3>
+          <p>
+            Vinculado ao <strong>Instituto Federal do Espírito Santo (Ifes — Campus Vitória)</strong>, o
+            <strong>EMaTeD</strong> reúne professores pesquisadores e estudantes da Licenciatura em Matemática, do
+            Mestrado e do Doutorado em Educação em Ciências e Matemática (Educimat), dedicados à troca de experiências e
+            à pesquisa sobre tecnologias digitais e Educação Matemática em diferentes níveis de ensino.
+          </p>
+          <ul class="research-group-meta">
+            <li><strong>Líderes:</strong> Alex Jordane e Rony Cláudio de Oliveira Freitas</li>
+            <li><strong>Linhas de pesquisa:</strong> Programação e Educação Matemática; Práticas na Educação Matemática
+              Mediadas por Tecnologia</li>
+            <li><strong>Contato:</strong> <a href="mailto:gp.emated@gmail.com">gp.emated@gmail.com</a></li>
+          </ul>
+          <div class="card-actions">
+            <a href="http://dgp.cnpq.br/dgp/espelhogrupo/9193060677772817" target="_blank" rel="noopener"
+              class="btn btn-primary">
+              🔬 Espelho no DGP/CNPq
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJETOS POR DISCIPLINA -->
     <section id="disciplinas">
       <div class="section-header">
         <div class="section-title-group">
@@ -937,11 +1142,11 @@
       <div class="section-header">
         <div class="section-title-group">
           <h2>Produções Técnico-Científicas</h2>
-          <span class="section-subtitle">Produtos educacionais, artigos, livros e capítulos</span>
+          <span class="section-subtitle">Produtos educacionais, publicações e orientações</span>
         </div>
         <a href="#topo" class="btn-section-top" title="Voltar ao topo da página">&uarr; Topo</a>
       </div>
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="card">
           <div>
             <span class="badge badge-azul">Produtos Educacionais</span>
@@ -951,16 +1156,36 @@
               Pós-Graduação Educimat (Ifes), voltados para o uso em sala de aula e formação docente.
             </p>
           </div>
+          <div class="card-actions">
+            <a href="produtos.html" class="btn btn-primary">Acessar Produtos Educacionais</a>
+          </div>
         </div>
 
         <div class="card">
           <div>
             <span class="badge badge-verde">Publicações e Pesquisas</span>
-            <h3>Artigos, Capítulos e Orientações</h3>
+            <h3>Artigos, Livros, Capítulos e Trabalhos em Eventos</h3>
             <p>
-              Espaço reservado para listagem de artigos publicados em periódicos, capítulos de livros, trabalhos em
-              eventos científicos e dissertações/teses orientadas.
+              Artigos publicados em periódicos científicos, livros, capítulos de livros e trabalhos completos
+              apresentados em eventos da área de Educação Matemática (a partir de 2021).
             </p>
+          </div>
+          <div class="card-actions">
+            <a href="publicacoes.html" class="btn btn-primary">Acessar Publicações</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge badge-roxo">Orientações</span>
+            <h3>Orientações Acadêmicas</h3>
+            <p>
+              Orientações e supervisões em andamento e concluídas na Pós-Graduação (Pós-Doutorado, Doutorado, Mestrado e
+              Especialização) e na Graduação (TCC, Iniciação Científica e PIBID).
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="orientacoes.html" class="btn btn-primary">Acessar Orientações</a>
           </div>
         </div>
       </div>
