@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Temático de Produções — Prof. Alex Jordane</title>
+
+  <style>
+    :root {
+      --ink: #1a202c;
+      --text: #2d3748;
+      --muted: #4a5568;
+      --light-muted: #718096;
+      --line: #e2e8f0;
+      --border-strong: #cbd5e0;
+      --bg-page: #f7fafc;
+      --bg-soft: #edf2f7;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --teal: #319795;
+      --teal-hover: #285e61;
+      --purple: #6b46c1;
+      --amber: #d97706;
+      --rose: #c53030;
+      --cyan: #0891b2;
+      --slate-accent: #5a67d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 40px 38px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cabeçalho Padrão */
+    .header-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-logos img {
+      max-height: 64px;
+      width: auto;
+    }
+
+    .header-logos img.logo-destaque {
+      max-height: 96px;
+    }
+
+    .instituicao {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .instituicao p {
+      margin: 2px 0;
+    }
+
+    .cursos {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cursos p {
+      margin: 2px 0;
+    }
+
+    .professor {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .professor p {
+      margin: 2px 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    /* Menu Fixo (Sticky) */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      margin-bottom: 26px;
+    }
+
+    .nav-bar {
+      background-color: rgba(237, 242, 247, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-link-back:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Barra de Resumo e Controles Globais */
+    .toolbar {
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.accent {
+      color: var(--primary);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .checks-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .checks-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checks-group input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Abas de Visualização */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--bg-soft);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-soft);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(43, 108, 176, 0.22);
+    }
+
+    /* Painéis de Visualização */
+    .viz-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px;
+      background-color: #ffffff;
+      margin-bottom: 28px;
+    }
+
+    .viz-panel.hidden {
+      display: none;
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .viz-header h2 {
+      font-size: 1.28rem;
+      margin: 0 0 4px 0;
+      color: var(--ink);
+    }
+
+    .viz-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .seg-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: none;
+      border-right: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .viz-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* SVG interações */
+    .bubble-cell {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .bubble-cell:hover {
+      transform: scale(1.15);
+    }
+
+    .kw-row-label,
+    .year-hdr {
+      cursor: pointer;
+    }
+
+    .net-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .net-edge {
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    /* Grid da Aba 2 (Mapa + Rede) */
+    .wordmap-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .subcard {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 18px 20px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .word-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 4px;
+      min-height: 260px;
+    }
+
+    .cloud-tag {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cloud-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .cloud-tag.dimmed {
+      opacity: 0.45;
+    }
+
+    .cloud-tag.dimmed:hover {
+      opacity: 1;
+    }
+
+    .cloud-count {
+      font-size: 0.78em;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edge-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .edge-slider-wrap input[type="range"] {
+      accent-color: var(--primary);
+      width: 90px;
+    }
+
+    /* Aba 3: Barras empilhadas por tipo */
+    .bars-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 520px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 44px;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s;
+    }
+
+    .bar-row:hover {
+      background-color: var(--bg-page);
+    }
+
+    .bar-row.selected {
+      background-color: #ebf8ff;
+      border-color: var(--primary);
+    }
+
+    .bar-label-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-label-btn.priority {
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 24px;
+      background-color: var(--bg-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--line);
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .bar-seg:hover {
+      filter: brightness(1.08);
+    }
+
+    .bar-total {
+      text-align: right;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Lista de Produções */
+    .results-section {
+      margin-top: 8px;
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-soft);
+    }
+
+    .results-header h2 {
+      font-size: 1.35rem;
+      margin: 0 0 6px 0;
+      color: var(--ink);
+    }
+
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: #ebf8ff;
+      color: var(--primary);
+      border: 1px solid #bee3f8;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .active-chip button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .results-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 280px;
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--ink);
+      background-color: #ffffff;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-clear.hidden {
+      display: none;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .prod-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 16px 18px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-ano {
+      background-color: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .badge-orient {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+    }
+
+    .badge-prod {
+      background-color: #e6fffa;
+      color: #285e61;
+    }
+
+    .badge-pub {
+      background-color: #faf5ff;
+      color: #6b46c1;
+    }
+
+    .badge-andamento {
+      background-color: #fefcbf;
+      color: #975a16;
+    }
+
+    .badge-extra {
+      background-color: #edf2f7;
+      color: #4a5568;
+      text-transform: none;
+      font-weight: 600;
+    }
+
+    .prod-card h3 {
+      font-size: 1rem;
+      margin: 0 0 6px 0;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .prod-meta {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .prod-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kw-mini {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .kw-mini:hover {
+      background: var(--bg-soft);
+    }
+
+    .kw-mini.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .card-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .card-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background-color: var(--bg-soft);
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Tooltip Flutuante */
+    .tooltip-box {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      max-width: 290px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .tooltip-box.visible {
+      opacity: 1;
+    }
+
+    /* Botão Flutuante Voltar ao Topo */
+    .floating-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(43, 108, 176, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .floating-top-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Rodapé Padrão */
+    .footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--light-muted);
+    }
+
+    .footer img {
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    @media (max-width: 880px) {
+      .wordmap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 16px;
+      }
+
+      .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links-list {
+        justify-content: center;
+      }
+
+      .nav-link-back {
+        text-align: center;
+      }
+
+      .viz-panel {
+        padding: 16px 14px;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .floating-top-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body id="topo">
+
+  <div class="container">
+    <!-- Cabeçalho Padrão -->
+    <div class="header-logos">
+      <img src="Limat.jpeg" alt="Limat" class="logo-destaque">
+      <img src="ifes.png" alt="Instituto Federal do Espírito Santo">
+      <img src="Educimat.png" alt="Educimat" class="logo-destaque">
+    </div>
+
+    <div class="instituicao">
+      <p>Instituto Federal do Espírito Santo</p>
+    </div>
+
+    <div class="cursos">
+      <p>Licenciatura em Matemática &bull; Educimat</p>
+    </div>
+
+    <div class="professor">
+      <p>Professor Alex Jordane</p>
+    </div>
+
+    <h1>Mapa Temático de Produções por Palavras-chave</h1>
+    <p class="subtitulo">Visualização interativa de orientações, produtos educacionais e publicações por eixos de
+      pesquisa e por ano</p>
+
+    <!-- Menu Fixo (Sticky) -->
+    <div class="sticky-nav-wrapper">
+      <nav class="nav-bar" aria-label="Navegação do Mapa Temático">
+        <a href="index.html#producoes" class="nav-link nav-link-back">&larr; Voltar ao Portal</a>
+        <div class="nav-links-list">
+          <a href="produtos.html" class="nav-link">📦 Produtos</a>
+          <a href="publicacoes.html" class="nav-link">📄 Publicações</a>
+          <a href="orientacoes.html" class="nav-link">🎓 Orientações</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Barra de Resumo e Controles Globais -->
+    <div class="toolbar">
+      <div class="toolbar-head">
+        <div class="kpi-group">
+          <div class="kpi-box">
+            <span id="kpi-total" class="kpi-value">0</span>
+            <span class="kpi-label">produções no recorte</span>
+          </div>
+          <div class="kpi-box">
+            <span id="kpi-filtered" class="kpi-value accent">0</span>
+            <span class="kpi-label">exibidas</span>
+          </div>
+          <div class="kpi-box">
+            <span id="kpi-years" class="kpi-value">0</span>
+            <span class="kpi-label">anos</span>
+          </div>
+        </div>
+        <div id="sync-status" class="sync-status">
+          <span class="sync-dot"></span>
+          <span>Carregando páginas do portal...</span>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="pill-group" role="group" aria-label="Filtrar por fonte">
+          <button type="button" data-source="ALL" class="pill-btn source-btn active">Todas</button>
+          <button type="button" data-source="O" class="pill-btn source-btn">Orientações</button>
+          <button type="button" data-source="P" class="pill-btn source-btn">Produtos Educacionais</button>
+          <button type="button" data-source="B" class="pill-btn source-btn">Publicações</button>
+        </div>
+
+        <div class="checks-group">
+          <label title="Evita contar em dobro livros que constam tanto em Produtos Educacionais quanto em Publicações">
+            <input id="opt-dedup" type="checkbox" checked>
+            <span>Unificar livros/produtos repetidos</span>
+          </label>
+          <label
+            title="Agrupa os 18 registros de PIBID de 2021 em uma única entrada para manter a escala anual equilibrada">
+            <input id="opt-pibid" type="checkbox" checked>
+            <span>Agrupar PIBIDs (2021)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Abas de Visualização -->
+    <div class="tabs-bar" role="tablist" aria-label="Modos de visualização">
+      <button type="button" role="tab" aria-selected="true" data-tab="timeline" class="tab-btn">
+        📅 Palavras-chave por Ano
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="wordmap" class="tab-btn">
+        ☁️ Mapa de Palavras &amp; Rede
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sources" class="tab-btn">
+        📊 Cruzamento por Tipo
+      </button>
+    </div>
+
+    <!-- ABA 1: PALAVRAS-CHAVE POR ANO -->
+    <section id="panel-timeline" class="viz-panel">
+      <div class="viz-header">
+        <div>
+          <h2>Evolução das Palavras-chave por Ano</h2>
+          <p class="viz-desc">
+            Clique em qualquer bolha (ano &times; tema), no nome de um tema ou em um ano para filtrar as produções
+            abaixo.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div class="segmented" role="group" aria-label="Tipo de gráfico temporal">
+            <button type="button" data-tmode="matrix" class="seg-btn tmode-btn active">Matriz de Bolhas</button>
+            <button type="button" data-tmode="lines" class="seg-btn tmode-btn">Curvas (Eixos Centrais)</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Recorte de anos">
+            <button type="button" data-range="recent" class="seg-btn range-btn active">2020–2026</button>
+            <button type="button" data-range="all" class="seg-btn range-btn">2007–2026</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="timeline-viz" class="viz-scroll"></div>
+
+      <div class="viz-legend">
+        <div class="legend-items">
+          <span class="legend-dot"><span class="dot-swatch" style="background: var(--primary)"></span>Eixos centrais em
+            destaque (★)</span>
+          <span class="legend-dot"><span class="dot-swatch" style="background: var(--slate-accent)"></span>Temas
+            complementares emergentes</span>
+        </div>
+        <span>Uma mesma produção pode contemplar mais de uma palavra-chave.</span>
+      </div>
+    </section>
+
+    <!-- ABA 2: MAPA DE PALAVRAS & REDE DE COOCORRÊNCIAS -->
+    <section id="panel-wordmap" class="viz-panel hidden">
+      <div class="wordmap-grid">
+        <div class="subcard">
+          <div>
+            <div
+              style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <h2 style="font-size:1.15rem; margin:0; color:var(--ink);">Mapa de Palavras</h2>
+              <div class="segmented" role="group" aria-label="Lógica de seleção múltipla">
+                <button type="button" data-logic="AND" class="seg-btn logic-btn active"
+                  title="Mostra produções que contenham TODOS os temas selecionados">Interseção (E)</button>
+                <button type="button" data-logic="OR" class="seg-btn logic-btn"
+                  title="Mostra produções que contenham QUALQUER tema selecionado">União (OU)</button>
+              </div>
+            </div>
+            <p class="viz-desc">Tamanho proporcional ao número de produções. Clique em um ou mais temas para filtrar.
+            </p>
+          </div>
+
+          <div id="word-cloud" class="word-cloud"></div>
+
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--muted); padding-top:10px; border-top:1px solid var(--line);">
+            <span>★ Eixos centrais</span>
+            <span id="selected-kw-hint">Nenhum tema selecionado</span>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0 0 4px 0; color:var(--ink);">Rede de Coocorrências</h2>
+              <p class="viz-desc">Espessura da linha = obras em comum. Clique em uma <strong>aresta</strong> para
+                filtrar a interseção entre dois temas.</p>
+            </div>
+            <label class="edge-slider-wrap">
+              Mín. conexões:
+              <input id="min-edge-slider" type="range" min="1" max="8" value="2">
+              <strong id="min-edge-val" style="color:var(--ink); font-variant-numeric:tabular-nums;">2</strong>
+            </label>
+          </div>
+          <div id="network-viz" class="viz-scroll" style="display:flex; justify-content:center;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: CRUZAMENTO POR TIPO DE PRODUÇÃO -->
+    <section id="panel-sources" class="viz-panel hidden">
+      <div class="viz-header">
+        <div>
+          <h2>Distribuição por Tipo de Produção</h2>
+          <p class="viz-desc">Clique em qualquer segmento colorido para filtrar por tema e tipo de produção
+            simultaneamente.</p>
+        </div>
+        <div class="legend-items" style="font-size:0.82rem; font-weight:600;">
+          <span class="legend-dot"><span class="dot-swatch" style="background: var(--primary)"></span>Orientações</span>
+          <span class="legend-dot"><span class="dot-swatch" style="background: var(--teal)"></span>Produtos
+            Educacionais</span>
+          <span class="legend-dot"><span class="dot-swatch" style="background: var(--purple)"></span>Publicações</span>
+        </div>
+      </div>
+      <div id="sources-viz" class="viz-scroll"></div>
+    </section>
+
+    <!-- LISTA SINCRONIZADA DE PRODUÇÕES -->
+    <section id="producoes-filtradas" class="results-section">
+      <div class="results-header">
+        <div>
+          <h2>Produções Correspondentes (<span id="list-count"
+              style="color:var(--primary); font-variant-numeric:tabular-nums;">0</span>)</h2>
+          <div id="active-filters" class="active-chips"></div>
+        </div>
+        <div class="results-search-wrap">
+          <input type="search" id="search-input" class="search-input"
+            placeholder="Filtrar por título, autor, orientando ou ano..." aria-label="Filtrar produções">
+          <button type="button" id="clear-filters-btn" class="btn-clear hidden">Limpar filtros</button>
+        </div>
+      </div>
+
+      <div id="productions-list" class="cards-grid"></div>
+      <div id="empty-list" class="empty-state">
+        Nenhuma produção encontrada para a combinação de filtros atual.
+      </div>
+    </section>
+
+    <!-- Rodapé Padrão -->
+    <footer class="footer">
+      <p>
+        <strong>Autoria:</strong> Professor Alex Jordane, em colaboração com Inteligência Artificial (Gemini).<br>
+        Esta obra está licenciada sob uma Licença <strong>Creative Commons Atribuição-NãoComercial-SemDerivações 4.0
+          Internacional (CC BY-NC-ND 4.0)</strong>.
+      </p>
+      <p>O compartilhamento e a reprodução deste material são permitidos para fins didáticos, desde que citadas a fonte
+        e a autoria.</p>
+      <img src="CC.png" alt="Licença Creative Commons CC BY-NC-ND 4.0">
+    </footer>
+  </div>
+
+  <!-- Tooltip Flutuante -->
+  <div id="tooltip" class="tooltip-box" role="tooltip"></div>
+
+  <!-- Botão Flutuante Voltar ao Topo -->
+  <a href="#topo" id="floating-top-btn" class="floating-top-btn" aria-label="Voltar ao topo da página"
+    title="Voltar ao topo">
+    &uarr;
+  </a>
+
+  <script>
+    // =========================================================================
+    // 1. TAXONOMIA DE PALAVRAS-CHAVE
+    //    - "Atividade de programação" integrada em Programação
+    //    - "Encontro com a Álgebra / Pensamento Algébrico" como eixo próprio
+    // =========================================================================
+    const KEYWORDS = [
+      {
+        id: 'programacao',
+        label: 'Programação',
+        short: 'Programação',
+        priority: true,
+        color: '#2b6cb0',
+        desc: 'Programação, Atividade de Programação, Python, Scratch, Thunkable, App Inventor, Tinkercad, Arduino, robótica, blocos e linguagem falada/desplugada.',
+        regex: /programac|python|scratch|thunkable|app inventor|tinkercad|arduino|robotica/
+      },
+      {
+        id: 'pensamento-algebrico',
+        label: 'Pensamento Algébrico',
+        short: 'Pens. Algébrico',
+        priority: true,
+        color: '#319795',
+        desc: 'Pensamento algébrico, generalização algébrica, álgebra, operações polinomiais, Algeplan e al-jabr!.',
+        regex: /pensamento algebric|algebr|polinomi|algeplan|al-jabr/
+      },
+      {
+        id: 'pensamento-computacional',
+        label: 'Pensamento Computacional',
+        short: 'Pens. Computacional',
+        priority: true,
+        color: '#6b46c1',
+        desc: 'Pensamento Computacional, seus pilares e tarefas desplugadas.',
+        regex: /pensamento computacional|desplugad/
+      },
+      {
+        id: 'teoria-atividade',
+        label: 'Teoria da Atividade',
+        short: 'Teoria da Atividade',
+        priority: true,
+        color: '#d97706',
+        desc: 'Teoria da Atividade, Teoria Histórico-Cultural da Atividade (THCA), Teoria da Aprendizagem Expansiva e aprendizagem em Atividade.',
+        regex: /teoria da atividade|teoria historico-cultural|\bthc\b|aprendizagem expansiva|em atividade\b/
+      },
+      {
+        id: 'teoria-objetivacao',
+        label: 'Teoria da Objetivação',
+        short: 'Teoria da Objetivação',
+        priority: true,
+        color: '#c53030',
+        desc: 'Trabalhos vinculados explicitamente à Teoria da Objetivação (incluindo apresentações no EBTO).',
+        regex: /teoria da objetivacao/,
+        matchVenue: true
+      },
+      /*{
+        id: 'encontro-algebra',
+        label: 'Encontro com a Álgebra / Pens. Algébrico',
+        short: 'Encontro c/ Álgebra',
+        priority: true,
+        color: '#0891b2',
+        desc: 'Produções centradas no encontro com a álgebra, com o pensamento algébrico e com a generalização algébrica.',
+        regex: /encontro com a algebra|encontro com o pensamento algebrico|encontro com generalizacao/
+      },*/
+      {
+        id: 'formacao-professores',
+        label: 'Formação de Professores',
+        short: 'Formação Docente',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Formação inicial e continuada, processos formativos, licenciandos, práticas docentes e PIBID.',
+        regex: /formacao de professor|formacao continuada|formacao inicial|formacao docente|formacao em servico|processo formativo|experiencia formativa|licenciand|pratica docente|culturas docentes|pibid|iniciacao a docencia|desafios do professor|percepcao do professor|papel do pedagogo|para professores de matematica|com professores/
+      },
+      {
+        id: 'eja-ept',
+        label: 'EJA / PROEJA e EPT',
+        short: 'EJA / PROEJA / EPT',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Educação de Jovens e Adultos, PROEJA, Educação Profissional e Tecnológica e mundo do trabalho.',
+        regex: /\beja\b|proeja|jovens e adultos|educacao profissional|mundo do trabalho|trabalhadores|technical courses|trabalho como principio/
+      },
+      {
+        id: 'tecnologias-digitais',
+        label: 'Tecnologias Digitais',
+        short: 'Tecnologias Digitais',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'GeoGebra, Mathigon, Scratch, Thunkable, Tinkercad, Minecraft, dispositivos móveis e ensino a distância.',
+        regex: /geogebra|tecnologias digitais|tablet|smartphone|mathigon|dispositivos moveis|minecraft|scratch|thunkable|tinkercad|app inventor|software|a distancia/
+      },
+      {
+        id: 'jogos',
+        label: 'Jogos e Ludicidade',
+        short: 'Jogos e Ludicidade',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Jogos digitais, jogos pedagógicos, atividades lúdicas, Minecraft, Jogo NIM e Jogo das Classes.',
+        regex: /\bjogo|\bjogos|ludic|minecraft|\bnim\b/
+      },
+      {
+        id: 'teoria-historico-cultural',
+        label: 'Teoria Histórico-Cultural',
+        short: 'Histórico-Cultural',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Teoria e Psicologia Histórico-Cultural e desenvolvimento psíquico.',
+        regex: /historico-cultural|desenvolvimento psiquico/
+      },
+      {
+        id: 'geometria',
+        label: 'Geometria',
+        short: 'Geometria',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Geometria plana, geometria não euclidiana, conceitos geométricos, ângulos e demonstrações.',
+        regex: /geometri|angulos/
+      },
+      {
+        id: 'educacao-financeira',
+        label: 'Educação Financeira',
+        short: 'Educ. Financeira',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Educação matemática financeira, criticidade financeira, juros compostos e Jogo das Classes.',
+        regex: /financeir|juros compostos|jogo das classes/
+      },
+      {
+        id: 'estatistica',
+        label: 'Estatística e Combinatória',
+        short: 'Estatística / Comb.',
+        priority: false,
+        color: '#5a67d8',
+        desc: 'Ensino de estatística, probabilidade e pensamento combinatório.',
+        regex: /estatistic|probabilid|combinatori/
+      }
+    ];
+    const KW_MAP = Object.fromEntries(KEYWORDS.map(k => [k.id, k]));
+
+    const SOURCE_META = {
+      O: { name: 'Orientações', short: 'Orientação', color: '#2b6cb0', badgeClass: 'badge-orient' },
+      P: { name: 'Produtos Educacionais', short: 'Produto', color: '#319795', badgeClass: 'badge-prod' },
+      B: { name: 'Publicações', short: 'Publicação', color: '#6b46c1', badgeClass: 'badge-pub' }
+    };
+
+    const SUBTIPO_MAP = {
+      posdoc: 'Pós-Doutorado',
+      doutorado: 'Doutorado',
+      mestrado: 'Mestrado',
+      especializacao: 'Especialização',
+      tcc: 'TCC (Graduação)',
+      ic: 'Iniciação Científica',
+      outras: 'PIBID / Outras',
+      artigos: 'Artigo em Periódico',
+      livros: 'Livro',
+      capitulos: 'Capítulo de Livro',
+      eventos: 'Trabalho em Evento'
+    };
+
+    function norm(str) {
+      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function cleanText(str) {
+      return (str || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function classifyItem(title, meta, manualTagsStr) {
+      const nTitle = norm(title);
+      const nBoth = norm(`${title} ${meta}`);
+      const tags = new Set();
+
+      for (const kw of KEYWORDS) {
+        const target = kw.matchVenue ? nBoth : nTitle;
+        if (kw.regex.test(target)) {
+          tags.add(kw.id);
+        }
+      }
+
+      // Permite tags manuais opcionais via data-tags="id1,id2" nos <article> das páginas HTML
+      if (manualTagsStr) {
+        manualTagsStr.split(',').map(s => s.trim()).filter(Boolean).forEach(t => {
+          if (KW_MAP[t]) tags.add(t);
+        });
+      }
+
+      return Array.from(tags);
+    }
+
+    // =========================================================================
+    // 2. LEITURA DINÂMICA DAS 3 PÁGINAS DO PORTAL (com fallback local embutido)
+    // =========================================================================
+    function parseOrientacoes(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const items = [];
+      doc.querySelectorAll('.orient-card').forEach(card => {
+        const badges = Array.from(card.querySelectorAll('.badge')).map(b => cleanText(b.textContent));
+        const yearMatch = badges.join(' ').match(/(20\d\d)/);
+        const y = yearMatch ? Number(yearMatch[1]) : 0;
+        const level = card.dataset.level || '';
+        const status = card.dataset.status || 'concluida';
+        const t = cleanText(card.querySelector('h3')?.textContent);
+        const metas = Array.from(card.querySelectorAll('.orient-meta')).map(p =>
+          cleanText(p.textContent)
+            .replace(/^Orientando\(a\):\s*/i, '')
+            .replace(/^Supervisionado\(a\):\s*/i, '')
+            .replace(/^Instituição\s*\/\s*Curso:\s*/i, '')
+        );
+        const m = metas.join(' | ');
+        const link = card.querySelector('.card-actions a');
+        const u = link && link.getAttribute('href') && !/^https?:\/\/$/i.test(link.getAttribute('href').trim())
+          ? link.getAttribute('href').trim() : '';
+
+        items.push({
+          y, s: 'O', st: SUBTIPO_MAP[level] || level,
+          and: status === 'andamento' ? 1 : 0,
+          t, m, u,
+          k: classifyItem(t, m, card.dataset.tags),
+          pibid: norm(t) === 'programa institucional de iniciacao a docencia' ? 1 : 0
+        });
+      });
+      return items;
+    }
+
+    function parseProdutos(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const items = [];
+      doc.querySelectorAll('.product-card').forEach(card => {
+        const badges = Array.from(card.querySelectorAll('.badge')).map(b => cleanText(b.textContent));
+        const y = Number(card.dataset.year) || Number((badges.join(' ').match(/(20\d\d)/) || [0, 0])[1]);
+        const st = badges[1] || 'Produto Educacional';
+        const t = cleanText(card.querySelector('h3')?.textContent);
+        const metas = Array.from(card.querySelectorAll('.product-authors')).map(p =>
+          cleanText(p.textContent).replace(/^Autores:\s*/i, '')
+        );
+        const m = metas.join(' | ');
+        const link = card.querySelector('.card-actions a');
+        const u = link && link.getAttribute('href') && !/^https?:\/\/$/i.test(link.getAttribute('href').trim())
+          ? link.getAttribute('href').trim() : '';
+
+        items.push({
+          y, s: 'P', st, and: 0, t, m, u,
+          k: classifyItem(t, m, card.dataset.tags),
+          pibid: 0
+        });
+      });
+      return items;
+    }
+
+    function parsePublicacoes(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const items = [];
+      doc.querySelectorAll('.pub-section').forEach(sec => {
+        const secId = sec.getAttribute('id') || '';
+        sec.querySelectorAll('.pub-card').forEach(card => {
+          const badges = Array.from(card.querySelectorAll('.badge')).map(b => cleanText(b.textContent));
+          const yearMatch = badges.join(' ').match(/(20\d\d)/);
+          const y = yearMatch ? Number(yearMatch[1]) : 0;
+          const t = cleanText(card.querySelector('h3')?.textContent);
+          const metas = Array.from(card.querySelectorAll('.pub-meta')).map(p =>
+            cleanText(p.textContent)
+              .replace(/^Autores:\s*/i, '')
+              .replace(/^Periódico:\s*/i, '')
+              .replace(/^Publicação:\s*/i, '')
+              .replace(/^Evento:\s*/i, '')
+              .replace(/^Livro:\s*/i, '')
+          );
+          const m = metas.join(' | ');
+          const link = card.querySelector('.card-actions a');
+          const u = link && link.getAttribute('href') && !/^https?:\/\/$/i.test(link.getAttribute('href').trim())
+            ? link.getAttribute('href').trim() : '';
+
+          items.push({
+            y, s: 'B', st: SUBTIPO_MAP[secId] || badges[1] || 'Publicação',
+            and: 0, t, m, u,
+            k: classifyItem(t, m, card.dataset.tags),
+            pibid: 0,
+            isBook: secId === 'livros' ? 1 : 0
+          });
+        });
+      });
+      return items;
+    }
+
+    function markDuplicates(allItems) {
+      const prodTitles = new Set(allItems.filter(i => i.s === 'P').map(i => norm(i.t)));
+      const bookTitles = new Set(allItems.filter(i => i.s === 'B' && (i.isBook || i.st === 'Livro')).map(i => norm(i.t)));
+
+      return allItems.map((it, idx) => {
+        const nt = norm(it.t);
+        return {
+          ...it,
+          id: idx + 1,
+          dup: (it.s === 'B' && (it.isBook || it.st === 'Livro') && prodTitles.has(nt)) ? 1 : 0,
+          ab: (it.s === 'P' && bookTitles.has(nt)) ? 1 : 0
+        };
+      });
+    }
+
+    // Fallback offline (usado automaticamente caso o arquivo seja aberto direto via file://)
+    const FALLBACK_DATA = [
+      { "y": 2026, "s": "O", "st": "Mestrado", "and": 1, "t": "A proposta de ensino sobre proporcionalidade a partir da reparação histórica da representação do mapa mundi: uma modelagem mediada pela atividade de programação em Python", "m": "Jônatas Nunes Pereira Eleutério | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "Mestrado", "and": 1, "t": "Uma proposta de ensino e aprendizagem de geometria não euclidiana mediada pela atividade de programação em Python: Um estudo sobre sistemas de navegação", "m": "Sandro Salatiel Brasileiro | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "Iniciação Científica", "and": 1, "t": "Programação em blocos concretos", "m": "Guilherme Soares Prado | Licenciatura em Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "Iniciação Científica", "and": 1, "t": "O desenvolvimento do Pensamento Matemático por meio da programação com alunos jovens e adultos", "m": "Kethelen Sarges | Licenciatura em Matemática — Ifes" },
+      { "y": 2024, "s": "O", "st": "Doutorado", "and": 1, "t": "Investigações na Aprendizagem em Matemática no Ensino Fundamental: Uma proposta para o desenvolvimento do Pensamento Algébrico em Atividade por meio de tecnologias digitais", "m": "Jussanã Gomes dos Santos | Doutorado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2024, "s": "O", "st": "Doutorado", "and": 1, "t": "O Ensino de Estatística mediado pela programação: Potencialidades e desafios sob a perspectiva da Teoria da Aprendizagem Expansiva", "m": "Laiana Meneguelli | Doutorado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "Doutorado", "t": "Uma Proposta Pedagógica envolvendo o Conceito de Função: construção de jogos digitais no Ensino Médio por meio de uma Abordagem Investigativa", "m": "Andressa Solane Moreira Costa | Doutorado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/8523" },
+      { "y": 2026, "s": "O", "st": "Mestrado", "t": "Impactos da programação no desenvolvimento do Pensamento Algébrico: Um estudo com alunos do Ensino Médio", "m": "Lorena Piza Arndt | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "Mestrado", "t": "Práticas pedagógicas para o desenvolvimento do pensamento algébrico nos anos iniciais do Ensino Fundamental: contribuições de uma experiência formativa com professoras", "m": "Samuel Souza Vaz | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "TCC (Graduação)", "t": "Pensamento Algébrico e Atividade de programação: uma proposta com o jogo NIM e a Linguagem de Programação Falada na Licenciatura em Matemática", "m": "Lucas Elias da Costa Barcelos | Licenciatura em Matemática — Ifes" },
+      { "y": 2026, "s": "O", "st": "TCC (Graduação)", "t": "Algeplan: potencialidades para o desenvolvimento do Pensamento Algébrico por alunos do Ensino Fundamental", "m": "Walyson Roela Libardi | Licenciatura em Matemática — Ifes" },
+      { "y": 2025, "s": "O", "st": "Pós-Doutorado", "t": "Supervisão de Pós-Doutorado", "m": "Rafael Castro Rabelo | Educimat - Programa de Pós-Graduação em Educação em Ciências e Matemática - Ifes" },
+      { "y": 2025, "s": "O", "st": "Doutorado", "t": "O jogo e seu papel no desenvolvimento psíquico da pessoa humana: Uma formação docente de Matemática", "m": "Adriano de Souza Viana | Doutorado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/7509" },
+      { "y": 2025, "s": "O", "st": "Doutorado", "t": "A Atividade de programação no desenvolvimento do Pensamento Algébrico: Uma proposta de Ensino e Aprendizagem por problematização", "m": "Rúbia Carla Pereira | Doutorado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/8258" },
+      { "y": 2025, "s": "O", "st": "Mestrado", "t": "Minecraft Education e desenvolvimento do Pensamento Algébrico: Uma abordagem prática com alunos do 6° ano do Ensino Fundamental", "m": "Kleber Rogeres Monteiro Junior | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/8831" },
+      { "y": 2025, "s": "O", "st": "Mestrado", "t": "Desenvolvimento do Pensamento Computacional por meio de um processo formativo com professores de Matemática do Ensino Médio utilizando tarefas desplugadas", "m": "Lézia Cristina Dias dos Santos | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/7964" },
+      { "y": 2025, "s": "O", "st": "TCC (Graduação)", "t": "O uso de jogos como ferramentas de ensino: experiências com os jogos al-jabr!, estaticartas e probabilidados no ensino de matemática", "m": "Eric Rodrigues Teixeira | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/7267" },
+      { "y": 2024, "s": "O", "st": "Mestrado", "t": "Pensamento Computacional e Teoria da Atividade: uma proposta de formação continuada com professores de Matemática", "m": "Carlos Bruno Freitas Baptista | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/4885" },
+      { "y": 2024, "s": "O", "st": "TCC (Graduação)", "t": "Educação matemática financeira para a EJA: os juros compostos e a liberdade financeira", "m": "Eduardo Gomes Basílio | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/5579" },
+      { "y": 2024, "s": "O", "st": "TCC (Graduação)", "t": "Os pilares do pensamento computacional e do pensamento algébrico", "m": "Josias Dioni Bravim | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/5525" },
+      { "y": 2024, "s": "O", "st": "TCC (Graduação)", "t": "Desenvolvimento do pensamento computacional em atividade de programação a partir da plataforma Thunkable: uma proposta fundamentada na Teoria Histórico-Cultural da Atividade", "m": "Jônatas Nunes Pereira Eleutério | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/5558" },
+      { "y": 2023, "s": "O", "st": "Mestrado", "t": "Uma proposta de formação de professores que ensinam Matemática para desenvolvimento do pensamento computacional", "m": "Daniel Redinz Mansur | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/1742" },
+      { "y": 2023, "s": "O", "st": "TCC (Graduação)", "t": "Robótica educacional: uma análise sobre sua contribuição na conceituação de ângulos", "m": "Helionardo Thomaz Alves Lourenço | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/3791" },
+      { "y": 2023, "s": "O", "st": "TCC (Graduação)", "t": "Utilização do software GeoGebra no processo de ensinoaprendizagem de funções polinomiais do primeiro grau em turma do 9º ano do ensino fundamental", "m": "Luan Mendes Schunck | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/3998" },
+      { "y": 2022, "s": "O", "st": "Mestrado", "t": "Discutindo Conceitos Geométricos em Oficina de Formação Continuada com Professores dos Anos Iniciais do Ensino Fundamental", "m": "Luciano Fonseca Pinto | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2022, "s": "O", "st": "Mestrado", "t": "Pensamento Computacional na Formação Continuada de Professores de Matemática: sob a Perspectiva Histórico-Cultural", "m": "Marcos Paulo Tavares da Silva | Mestrado em Educação em Ciências e Matemática — Ifes" },
+      { "y": 2022, "s": "O", "st": "TCC (Graduação)", "t": "Cubra doze da multiplicação: um jogo pedagógico utilizado como ferramenta de auxílio no ensino-aprendizagem de números inteiros", "m": "Carlos André Muniz de Oliveira | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/3831" },
+      { "y": 2022, "s": "O", "st": "TCC (Graduação)", "t": "Desenvolvimento do pensamento computacional nas aulas de matemática: uma pesquisa bibliográfica para elaboração de sequência didática utilizando como ferramenta o Arduíno", "m": "Daniel Redinz Mansur | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/1742" },
+      { "y": 2022, "s": "O", "st": "TCC (Graduação)", "t": "Uma proposta de ensino de função seno utilizando o Geogebra no ensino médio", "m": "Waldiléria Silva Viana | Licenciatura em Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/2606" },
+      { "y": 2022, "s": "O", "st": "Iniciação Científica", "t": "Pesquisa e elaboração de Material Didático para o desenvolvimento do Pensamento Matemático Avançado por meio da Atividade de Programação no Software Thunkable", "m": "Jônatas Nunes Pereira Eleutério | Licenciatura em Matemática — Ifes" },
+      { "y": 2022, "s": "O", "st": "Iniciação Científica", "t": "Estudo, comparação e análise dos dados de pesquisa sobre do Pensamento Matemático Avançado por meio da Atividade de Programação", "m": "Samuel Souza Vaz | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "Doutorado", "t": "Educação Matemática na Educação Profissional e Tecnológica: contribuições para uma formação integral em resistência à precarização do trabalho", "m": "Lauro Chagas e Sá | Programa de Pós-Graduação em Ensino de Matemática (PEMAT) — UFRJ", "u": "https://pemat.im.ufrj.br/producao-cientifica/teses/102-2021/338-educacao-matematica-na-educacao-profissional-e-tecnologica-contribuicoes-para-uma-formacao-integral-em-resistencia-a-precarizacao-do-trabalho" },
+      { "y": 2021, "s": "O", "st": "Mestrado", "t": "A literacia e o mundo do trabalho no processo de alfabetização da Educação de Jovens e Adultos", "m": "Fernanda Alves Nobre | Mestrado em Educação Profissional e Tecnológica — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/971" },
+      { "y": 2021, "s": "O", "st": "Mestrado", "t": "Processo formativo de professores dos anos iniciais como mobilizador de conhecimentos relativos ao sistema de numeração decimal", "m": "Glauciony Espiridon | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/2102" },
+      { "y": 2021, "s": "O", "st": "Iniciação Científica", "t": "Pesquisa e elaboração de Material Didático para o desenvolvimento do Pensamento Matemático Avançado por meio da Atividade de Programação no Software Thunkable", "m": "Jônatas Nunes Pereira Eleutério | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "Iniciação Científica", "t": "(ICJr) Pesquisa e elaboração de jogos e aplicativos para dispositivos móveis envolvendo o pensamento combinatório", "m": "Mateus Robers Amaral | Ifes" },
+      { "y": 2021, "s": "O", "st": "Iniciação Científica", "t": "Estudo, comparação e análise dos dados de pesquisa sobre do Pensamento Matemático Avançado por meio da Atividade de Programação", "m": "Samuel Souza Vaz | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Anni Karein Rossini | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Arthur Gomes Amorim | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Caroline Reis Lima | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Daniel dos Santos Gonçalves Cruz | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Deiverson Rodrigues dos Santos | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Eliane Domingos de Jesus | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Esthefany Rabello Macedo | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Guilherme Escarpini Helmer | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Jhenifer da Vitoria Santos | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Jorge Wadley Saraiva Pinto | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "João Victor Nunes Gomes Duarte | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Jéssica Meneguelli dos Santos | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Jônatas Nunes Pereira Eleutério | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Leandro Macedo de Jesus | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Marcelly Victoria Caldeira | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Marcos Morais do Prado | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Mayanne Loren Alves de Azevedo | Licenciatura em Matemática — Ifes" },
+      { "y": 2021, "s": "O", "st": "PIBID / Outras", "pibid": 1, "t": "Programa Institucional de Iniciação à Docência", "m": "Thainá Theodoro Machado | Licenciatura em Matemática — Ifes" },
+      { "y": 2020, "s": "O", "st": "Mestrado", "t": "Oficina pedagógica sobre leitura: Um processo de formação de professores da Educação Profissional e Tecnológica numa perspectiva interacionista de leitura", "m": "Gerson Cabral de Oliveira | Mestrado em Educação Profissional e Tecnológica — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/1041" },
+      { "y": 2020, "s": "O", "st": "Mestrado", "t": "As adversidades no Ensino de Geometria plana e o software GeoGebra: Uma proposta de formação continuada para os professores de Matemática do Ensino Fundamental II", "m": "Ramon Volpasso Crescencio | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/4397" },
+      { "y": 2020, "s": "O", "st": "Iniciação Científica", "t": "O desenvolvimento do pensamento matemático com base no pensamento computacional", "m": "Samuel Souza Vaz | Licenciatura em Matemática — Ifes" },
+      { "y": 2019, "s": "O", "st": "Mestrado", "t": "A pesquisa como princípio educativo: contribuições para a formação profissional de alunos do curso técnico de Guia de Turismo/Proeja", "m": "Adão José Bourguignon Vedova | Mestrado em Educação Profissional e Tecnológica — Ifes", "u": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=10517846" },
+      { "y": 2019, "s": "O", "st": "TCC (Graduação)", "t": "Contribuições de um material didático de Estatística para a integração curricular em um curso Técnico de Guia de Turismo do PROEJA", "m": "Delita Ferrari Miranda | Licenciatura em Matemática — Ifes" },
+      { "y": 2019, "s": "O", "st": "TCC (Graduação)", "t": "Ensino de Matemática a distância na perspectiva de resolução de problemas", "m": "Maurício Valentin Júnior | Licenciatura em Matemática — Ifes" },
+      { "y": 2018, "s": "O", "st": "Mestrado", "t": "Caminhos para a integração entre as disciplinas técnicas e a matemática no curso Técnico de Segurança do Trabalho Integrado com Ensino Médio de Jovens e Adultos do Ifes-Vitória", "m": "Ana Ligia Oliveira Teixeira | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=6406779" },
+      { "y": 2018, "s": "O", "st": "Mestrado", "t": "Percepção da criticidade financeira de alunos do ensino médio sob a ótica da educação matemática", "m": "Anderson José Silva | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=6379332" },
+      { "y": 2018, "s": "O", "st": "Mestrado", "t": "Educação financeira no Ensino Médio: contribuições da educação matemática crítica", "m": "Flávia Arlete Lovatti | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=6319530" },
+      { "y": 2018, "s": "O", "st": "Mestrado", "t": "Uma proposta de material didático para o ensino de números negativos no proeja: contribuições de uma pedagogia libertadora", "m": "Jéssica Monteiro Falquetto | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=5507374" },
+      { "y": 2017, "s": "O", "st": "Mestrado", "t": "Aspectos da prática docente mobilizados por professores de matemática em processos de formação continuada no planejamento coletivo", "m": "Luciene Torezani Alves | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=5268666" },
+      { "y": 2017, "s": "O", "st": "Mestrado", "t": "Mobilização de Saberes de Licenciandos ao Utilizarem o GeoGebra", "m": "Wanessa Coelho Badke | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=4998754" },
+      { "y": 2017, "s": "O", "st": "Mestrado", "t": "Saberes das Paneleiras de Goiabeiras: Aproximações entre a Educação Matemática e a Educação de Jovens e Adultos", "m": "Zilda Teles da Silva Amparo | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/261" },
+      { "y": 2016, "s": "O", "st": "Mestrado", "t": "Explorando o uso do tablet/smartphone com professores em formação inicial: uma experiência direcionada para o ensino de matemática", "m": "Maria Edwirgem Ribeiro da Silva | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=4698015" },
+      { "y": 2016, "s": "O", "st": "Especialização", "t": "A Matemática com ênfase em Estatística no Ensino Fundamental e Ensino Médio da EJA", "m": "Eunice da Silva Fazolo | Especialização em PROEJA — Ifes" },
+      { "y": 2015, "s": "O", "st": "Mestrado", "t": "Cenários futuros sobre as culturas docentes: um estudo sobre a livre colaboração", "m": "Marciano de Almeida Vieira | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://repositorio.ifes.edu.br/handle/123456789/212" },
+      { "y": 2015, "s": "O", "st": "TCC (Graduação)", "t": "O PIBID/IFES em Matemática e a formação inicial docente: saberes construídos", "m": "Luciano Fonseca Pinto | Licenciatura em Matemática — Ifes" },
+      { "y": 2014, "s": "O", "st": "Mestrado", "t": "O Olhar da Educação Profissional na Perspectiva da Educação Matemática: uma Colaboração na Construção do Material Didático da EJA", "m": "Júlio Cezar Págio | Mestrado em Educação em Ciências e Matemática — Ifes", "u": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=1523916" },
+      { "y": 2012, "s": "O", "st": "Especialização", "t": "Reflexões sobre a aprendizagem da matemática no ensino médio/EJA, na escola estadual \"Frei Afonso Maria Jordá\" de Aimorés/MG: o que dizem os alunos", "m": "Regilaine Salomão da Silva | Especialização em PROEJA — Ifes" },
+      { "y": 2011, "s": "O", "st": "Especialização", "t": "A abordagem metodológica centrada em resolução de problemas: Um olhar sobre essa prática no PROEJA/Ifes", "m": "Lúcia Helena Alves Ribeiro Chrisóstomo | Especialização em PROEJA — Ifes" },
+      { "y": 2011, "s": "O", "st": "Especialização", "t": "Desafios do professor de Geografia na Educação de Jovens e Adultos", "m": "Marcela da Silva Pereira Ramalho | Especialização em PROEJA — Ifes" },
+      { "y": 2011, "s": "O", "st": "Iniciação Científica", "t": "Experiências de alunos do PROEJA: uma possibilidade de inclusão", "m": "Camila dos Santos de Souza | Licenciatura em Matemática — Ifes" },
+      { "y": 2010, "s": "O", "st": "Especialização", "t": "Proposta de Projeto de Laboratório de Ensino de Matemática para o PROEJA Ifes", "m": "Arquimedes Ximenes | Especialização em PROEJA — Ifes" },
+      { "y": 2010, "s": "O", "st": "Especialização", "t": "A formação em serviço do educador da EJA com vistas à diversidade do educando", "m": "Herika Soares Cerqueira | Especialização em PROEJA — Ifes" },
+      { "y": 2010, "s": "O", "st": "Especialização", "t": "Reflexões sobre o papel do pedagogo no PROEJA", "m": "Luciane Serrate Pacheco Bacheti | Especialização em PROEJA — Ifes" },
+      { "y": 2010, "s": "O", "st": "Iniciação Científica", "t": "A constituição do currículo de matemática em um curso integrado do PROEJA", "m": "Luciene da Silva | Licenciatura em Matemática — Ifes" },
+      { "y": 2009, "s": "O", "st": "Especialização", "t": "Dificuldades encontradas no ensino-aprendizagem de Matemática na EJA: percepção do professor", "m": "Eronete Maria Pereira Maia | Especialização em PROEJA — Ifes" },
+      { "y": 2009, "s": "O", "st": "Especialização", "t": "A formação continuada e a prática pedagógica do professor no PROEJA no CFETES de Colatina-ES", "m": "Reginaldo Dionízio da Paz | Especialização em PROEJA — Ifes" },
+      { "y": 2007, "s": "O", "st": "TCC (Graduação)", "t": "As dificuldades de ensino e aprendizagem das demonstrações geométricas no ensino fundamental", "m": "Armando Jales, Gislaine Gomes e Luciana Duarte | Licenciatura em Matemática — Centro Universitário de Belo Horizonte" },
+      { "y": 2007, "s": "O", "st": "TCC (Graduação)", "t": "Dificuldades na aprendizagem dos números negativos", "m": "Carlos Roberto da Silva Siqueira | Licenciatura em Matemática — Centro Universitário de Belo Horizonte" },
+      { "y": 2007, "s": "O", "st": "TCC (Graduação)", "t": "O uso do software GeoGebra como ferramenta na construção do conhecimento matemático", "m": "Danielle Leonel Menezes | Licenciatura em Matemática — Centro Universitário de Belo Horizonte" },
+      { "y": 2026, "s": "P", "st": "Doutorado Profissional - Educimat", "t": "Atividade de programação: um encontro com a álgebra", "m": "Rúbia Carla Pereira; Alex Jordane; Rony Cláudio de Oliveira Freitas", "u": "https://repositorio.ifes.edu.br/handle/123456789/8356" },
+      { "y": 2026, "s": "P", "st": "Doutorado Profissional - Educimat", "t": "Construindo jogos digitais sobre sustentabilidade no Scratch: energia e água", "m": "Andressa Solane Moreira Costa; Rony Cláudio de Oliveira Freitas; Alex Jordane", "u": "https://repositorio.ifes.edu.br/handle/123456789/8744" },
+      { "y": 2026, "s": "P", "st": "Doutorado Profissional - Educimat", "t": "Matemática e sustentabilidade ambiental combinam: abordando o conceito de função em jogos no Scratch – Livro do Professor", "m": "Andressa Solane Moreira Costa; Rony Cláudio de Oliveira Freitas; Alex Jordane", "u": "https://repositorio.ifes.edu.br/handle/123456789/8922" },
+      { "y": 2025, "s": "P", "st": "Mestrado Profissional - Educimat", "t": "Desenvolvimento do Pensamento Computacional utilizando tarefas desplugadas", "m": "Lézia Cristina Dias dos Santos; Alex Jordane", "u": "https://repositorio.ifes.edu.br/bitstreams/a16ebec0-ddc1-4c4c-9987-3476b39cd85c/download" },
+      { "y": 2025, "s": "P", "st": "Doutorado Profissional - Educimat", "t": "Jogos e formação de professores de matemática: aproximações a partir da Teoria Histórico-Cultural", "m": "Adriano de Souza Viana; Alex Jordane", "u": "https://repositorio.ifes.edu.br/handle/123456789/8116" },
+      { "y": 2024, "s": "P", "st": "Jogo Educativo", "t": "Jogo das Classes", "m": "Rúbia Carla Pereira; Alex Jordane", "u": "https://educapes.capes.gov.br/handle/capes/869428" },
+      { "y": 2024, "s": "P", "st": "Material Didático", "t": "Minicurso de Álgebra – Operações com Polinômios", "m": "Rúbia Carla Pereira; Alex Jordane; Alex Mofardini Ramos", "u": "https://educapes.capes.gov.br/handle/capes/746183" },
+      { "y": 2024, "s": "P", "st": "Mestrado Profissional - Educimat", "t": "Pensamento Computacional na Matemática: um processo formativo com professores", "m": "Carlos Bruno Freitas Baptista; Alex Jordane", "u": "https://repositorio.ifes.edu.br/handle/123456789/4828" },
+      { "y": 2024, "s": "P", "st": "Iniciação Científica", "t": "Pensamento Matemático e Programação", "m": "Jônatas Nunes Pereira Eleutério; Alex Jordane", "u": "https://educapes.capes.gov.br/handle/capes/918025" },
+      { "y": 2023, "s": "P", "st": "Mestrado Profissional - Educimat", "t": "Pensamento Computacional a partir da programação de aplicativos: uma proposta de formação de professores", "m": "Daniel Redinz Mansur; Alex Jordane", "u": "https://educapes.capes.gov.br/handle/capes/743733" },
+      { "y": 2022, "s": "P", "st": "Mestrado Profissional - Educimat", "t": "Formação de Professores: Geometria no Ensino Fundamental – Anos Iniciais", "m": "Luciano Fonseca Pinto; Alex Jordane", "u": "http://educapes.capes.gov.br/handle/capes/730117" },
+      { "y": 2022, "s": "P", "st": "Mestrado Profissional - Educimat", "t": "Pensamento Computacional para Professores de Matemática: Ferramentas de Programação em Bloco", "m": "Marcos Paulo Tavares da Silva; Alex Jordane" },
+      { "y": 2025, "s": "B", "st": "Artigo em Periódico", "t": "Pensamento Computacional na Educação Matemática: percepções de professores sobre um processo formativo", "m": "Carlos Bruno Freitas Baptista; Alex Jordane | Caderno Pedagógico, v. 22, p. e20366-26", "u": "https://doi.org/10.54033/cadpedv22n12-001" },
+      { "y": 2025, "s": "B", "st": "Artigo em Periódico", "t": "Pensamento Computacional ou Pensamento Algébrico? Tensões, convergências e implicações para a Educação Matemática", "m": "Alex Jordane; Andressa Solane Moreira Costa; Josias Bravim; Rony Cláudio de Oliveira Freitas; Rúbia Carla Pereira | Revista Paranaense de Educação Matemática (RPEM), v. 14, p. 1–25", "u": "https://periodicos.unespar.edu.br/rpem/article/view/10866" },
+      { "y": 2024, "s": "B", "st": "Artigo em Periódico", "t": "O Jogo das Classes: uma proposta de ensino-aprendizagem para Educação Financeira", "m": "Alex Jordane; Adriano de Souza Viana; Rúbia Carla Pereira | Revista Eletrônica Debates em Educação Científica e Tecnológica (DECT), p. 86–107", "u": "https://doi.org/10.36524/dect.v14i2.3057" },
+      { "y": 2024, "s": "B", "st": "Artigo em Periódico", "t": "O desenvolvimento do pensamento algébrico associado às operações polinomiais no Mathigon", "m": "Rúbia Carla Pereira; Alex Jordane; Alex Mofardini Ramos | Educação Matemática Pesquisa, v. 26, p. 160–188", "u": "https://revistas.pucsp.br/index.php/emp/article/view/66557" },
+      { "y": 2024, "s": "B", "st": "Artigo em Periódico", "t": "Um encontro com o Pensamento Algébrico através da programação no Tinkercad", "m": "Rúbia Carla Pereira; Alex Jordane | Revista de Matemática, Ensino e Cultura (REMATEC), v. 19, e2024008", "u": "https://doi.org/10.37084/REMATEC.1980-3141.2024.n50.e2024008.id697" },
+      { "y": 2023, "s": "B", "st": "Artigo em Periódico", "t": "Atividades lúdicas no ensino de matemática: contribuições teóricas da psicologia histórico-cultural", "m": "Adriano de Souza Viana; Alex Jordane | Cuadernos de Educación y Desarrollo, v. 15, p. 2117–2129", "u": "https://doi.org/10.55905/cuadv15n3-004" },
+      { "y": 2022, "s": "B", "st": "Artigo em Periódico", "t": "O Trabalho como Princípio Educativo em Atividades de Matemática na Educação Profissional e Tecnológica", "m": "Lauro Chagas e Sá; Alex Jordane; Victor Augusto Giraldo | Boletim de Educação Matemática (BOLEMA), v. 36, p. 193–213", "u": "https://doi.org/10.1590/1980-4415v36n72a09" },
+      { "y": 2021, "s": "B", "st": "Artigo em Periódico", "t": "Contribuições da pesquisa com fontes históricas para a formação humana no Proeja", "m": "Adão José Bourguignon Vedova; Maria José Resende Ferreira; Alex Jordane | Humanidades & Inovação, v. 8, p. 9–24", "u": "https://revista.unitins.br/index.php/humanidadeseinovacao/article/view/5914" },
+      { "y": 2021, "s": "B", "st": "Artigo em Periódico", "t": "From Work Tools to Didactic Resources for Mathematics Classes: Experiences in and for Technical Courses", "m": "Lauro Chagas e Sá; Alex Jordane; Victor Giraldo | Revista Acta Scientiae, v. 23, p. 136–161", "u": "https://doi.org/10.17648/acta.scientiae.6380" },
+      { "y": 2026, "s": "B", "st": "Livro", "isBook": 1, "t": "Atividade de programação: um encontro com a álgebra", "m": "Rúbia Carla Pereira; Alex Jordane; Rony Cláudio de Oliveira Freitas | Edifes • ISBN 978-65-5331-165-7", "u": "https://repositorio.ifes.edu.br/handle/123456789/8356" },
+      { "y": 2026, "s": "B", "st": "Livro", "isBook": 1, "t": "Construindo jogos digitais sobre sustentabilidade no Scratch: energia e água", "m": "Andressa Solane Moreira Costa; Rony Cláudio de Oliveira Freitas; Alex Jordane | ISBN 978-65-5331-237-1", "u": "https://repositorio.ifes.edu.br/handle/123456789/8744" },
+      { "y": 2026, "s": "B", "st": "Livro", "isBook": 1, "t": "Matemática e sustentabilidade ambiental combinam: abordando o conceito de função em jogos no Scratch – Livro do Professor", "m": "Andressa Solane Moreira Costa; Rony Cláudio de Oliveira Freitas; Alex Jordane | ISBN 978-65-5331-261-6", "u": "https://repositorio.ifes.edu.br/handle/123456789/8922" },
+      { "y": 2025, "s": "B", "st": "Livro", "isBook": 1, "t": "Desenvolvimento do Pensamento Computacional utilizando tarefas desplugadas", "m": "Lézia Cristina Dias dos Santos; Alex Jordane | Edifes • ISBN 978-65-5331-139-8", "u": "https://repositorio.ifes.edu.br/bitstreams/a16ebec0-ddc1-4c4c-9987-3476b39cd85c/download" },
+      { "y": 2025, "s": "B", "st": "Livro", "isBook": 1, "t": "Jogos e formação de professores de matemática: aproximações a partir da Teoria Histórico-Cultural", "m": "Adriano de Souza Viana; Alex Jordane | Edifes Acadêmico • ISBN 978-65-5331-129-9", "u": "https://repositorio.ifes.edu.br/handle/123456789/8116" },
+      { "y": 2024, "s": "B", "st": "Livro", "isBook": 1, "t": "Pensamento Computacional na Matemática: um processo formativo com professores", "m": "Carlos Bruno Freitas Baptista; Alex Jordane | Edifes • ISBN 978-85-8263-884-2", "u": "https://repositorio.ifes.edu.br/handle/123456789/4828" },
+      { "y": 2023, "s": "B", "st": "Capítulo de Livro", "t": "Educação Matemática na formação de trabalhadores: uma passagem por três cenários do mundo do trabalho", "m": "Lauro Chagas e Sá; Victor Giraldo; Alex Jordane | Perspectivas plurais em educação matemática nos anos finais do Ensino Fundamental e no Ensino Médio — EdIfes, p. 32–57", "u": "https://repositorio.ifes.edu.br/handle/123456789/3408" },
+      { "y": 2022, "s": "B", "st": "Capítulo de Livro", "t": "Elaboração de Material Didático para o Ensino de Números Negativos no Proeja: contribuições do diálogo", "m": "Jéssica Monteiro Falquetto; Alex Jordane | Matemática no Espírito Santo: história, formação de professores e aplicações — Editora Milfontes, p. 171–191", "u": "https://www.amazon.com.br/dp/B08H5WKKHQ" },
+      { "y": 2021, "s": "B", "st": "Capítulo de Livro", "t": "A abordagem sociocultural na Educação Profissional e Tecnológica de jovens e adultos alfabetizandos", "m": "Fernanda Alves Nobre; Loziane Pereira Lima de Souza Ramos; Alex Jordane; Pollyana dos Santos | Pesquisas em Educação Profissional e Tecnológica: diálogos com as teorias do ensino e da aprendizagem — Edifes, p. 107–115", "u": "https://repositorio.ifes.edu.br/handle/123456789/1623" },
+      { "y": 2026, "s": "B", "st": "Trabalho em Evento", "t": "Atividade de Programação como um meio para o encontro com Generalização Algébrica", "m": "Rúbia Carla Pereira; Alex Jordane; Andressa Solane Moreira Costa | II Encontro Brasileiro sobre a Teoria da Objetivação" },
+      { "y": 2025, "s": "B", "st": "Trabalho em Evento", "t": "Educação Matemática Inclusiva: uma revisão da literatura a partir da Teoria Histórico-Cultural da Atividade – THCA", "m": "Rafael Castro Rabelo; Alex Jordane | XV Encontro Nacional de Educação Matemática (ENEM), p. 1–12", "u": "https://www.even3.com.br/anais/anaisenem/1065391-educacao-matematica-inclusiva--uma-revisao-da-literatura-a-partir-da-teoria-historico-cultural-da-atividade---th" },
+      { "y": 2025, "s": "B", "st": "Trabalho em Evento", "t": "Impactos da programação no desenvolvimento do pensamento algébrico: um estudo com alunos do Ensino Médio", "m": "Lorena Piza Arndt; Alex Jordane | XV Encontro Nacional de Educação Matemática (ENEM), p. 1–6", "u": "https://www.even3.com.br/anais/anaisenem/1076362-impactos-da-programacao-no-desenvolvimento-do-pensamento-algebrico--um-estudo-com-alunos-do-ensino-medio" },
+      { "y": 2025, "s": "B", "st": "Trabalho em Evento", "t": "Minecraft e suas aplicações no ensino do pensamento algébrico para alunos do Ensino Fundamental nos anos finais", "m": "Kleber Rogeres Monteiro Junior; Alex Jordane | XV Encontro Nacional de Educação Matemática (ENEM), p. 1–14", "u": "https://www.even3.com.br/anais/anaisenem/1079233-minecraft-e-suas-aplicacoes-no-ensino-do-pensamento-algebrico-para-alunos-do-ensino-fundamental-nos-anos-finais" },
+      { "y": 2025, "s": "B", "st": "Trabalho em Evento", "t": "O papel das tecnologias digitais no ensino de álgebra: um estudo à luz da aprendizagem expansiva", "m": "Jussanã Gomes dos Santos; Alex Jordane | XV Encontro Nacional de Educação Matemática (ENEM), p. 1–12", "u": "https://www.even3.com.br/anais/anaisenem/1068723-o-papel-das-tecnologias-digitais-no-ensino-de-algebra--um-estudo-a-luz-da-aprendizagem-expansiva" },
+      { "y": 2025, "s": "B", "st": "Trabalho em Evento", "t": "Um estudo sobre a generalização algébrica na atividade de programação no App Inventor", "m": "Rúbia Carla Pereira; Alex Jordane; Rony Cláudio de Oliveira Freitas | XV Encontro Nacional de Educação Matemática (ENEM), p. 1–12", "u": "https://www.even3.com.br/anais/anaisenem/1066074-um-estudo-sobre-a-generalizacao-algebrica-na-atividade-da-programacao" },
+      { "y": 2024, "s": "B", "st": "Trabalho em Evento", "t": "A programação como artefato para pensar e resolver problemas", "m": "Rúbia Carla Pereira; Alex Jordane | I Encontro Brasileiro sobre a Teoria da Objetivação, p. 1–8", "u": "https://www.even3.com.br/anais/iebto2024/788136-a-programacao-como-artefato-para-pensar-e-resolver-problemas" },
+      { "y": 2024, "s": "B", "st": "Trabalho em Evento", "t": "A programação como atividade para pensar algebricamente", "m": "Letícia Rosa Sales de Alcântara Campos; João Pedro Monteiro Cavassani; João Vitor Monteiro Martins; Gustavo Henrique Santana Provetti; Gabriel Abreu; Ezio Campos Vasconcelos; Lucas Pancini Machado; Rúbia Carla Pereira; Alex Jordane; Solange Taranto de Reis | XIII Encontro Capixaba de Educação Matemática (ECEM), p. 1–6", "u": "https://www.even3.com.br/anais/ecem2024/899519-a-programacao-como-atividade-para-pensar-algebricamente" },
+      { "y": 2024, "s": "B", "st": "Trabalho em Evento", "t": "Além dos números: a história da matemática como inspiração na criação de jogos e resolução de problemas", "m": "Kleber Rogeres Monteiro Junior; Alex Jordane | XIII Encontro Capixaba de Educação Matemática (ECEM), p. 1–11", "u": "https://www.even3.com.br/anais/ecem2024/909724-alem-dos-numeros--a-historia-da-matematica-como-inspiracao-na-criacao-de-jogos-e-resolucao-de-problemas" },
+      { "y": 2023, "s": "B", "st": "Trabalho em Evento", "t": "A dialética na filosofia da matemática de Imre Lakatos: implicações para o ensino", "m": "Adriano de Souza Viana; Alex Jordane | VIII Escola de Inverno de Educação Matemática (EIEMAT) — UFSM, p. 976–984", "u": "https://drive.google.com/file/d/1pB2rjph8-Vo-B7Ut1Li-u3qNnlGpSdWL/view" },
+      { "y": 2022, "s": "B", "st": "Trabalho em Evento", "t": "Atividades lúdicas no ensino de matemática: contribuições teóricas da Psicologia Histórico-Cultural", "m": "Adriano de Souza Viana; Alex Jordane | XIV Encontro Nacional de Educação Matemática (ENEM)", "u": "https://www.even3.com.br/anais/xivenem2022/484211-atividades-ludicas-no-ensino-de-matematica--contribuicoes-teoricas-da-psicologia-historico-cultural" },
+      { "y": 2022, "s": "B", "st": "Trabalho em Evento", "t": "Linguagem de Programação Desplugada para Desenvolvimento do Pensamento Computacional em uma aula de Matemática", "m": "Daniel Redinz Mansur; Alex Jordane | XIV Encontro Nacional de Educação Matemática (ENEM), p. 1–8", "u": "https://www.even3.com.br/anais/xivenem2022/483702-linguagem-de-programacao-desplugada-para-desenvolvimento-do-pensamento-computacional-em-uma-aula-de-matematica" }
+    ];
+
+    let ALL_DATA = [];
+
+    async function loadPortalData() {
+      const statusEl = document.getElementById('sync-status');
+      try {
+        const [rO, rP, rB] = await Promise.all([
+          fetch('orientacoes.html', { cache: 'no-cache' }),
+          fetch('produtos.html', { cache: 'no-cache' }),
+          fetch('publicacoes.html', { cache: 'no-cache' })
+        ]);
+        if (!rO.ok || !rP.ok || !rB.ok) throw new Error('HTTP error');
+        const [hO, hP, hB] = await Promise.all([rO.text(), rP.text(), rB.text()]);
+        const parsed = [
+          ...parseOrientacoes(hO),
+          ...parseProdutos(hP),
+          ...parsePublicacoes(hB)
+        ];
+        if (parsed.length === 0) throw new Error('Empty parse');
+        ALL_DATA = markDuplicates(parsed);
+        statusEl.innerHTML = `<span class="sync-dot"></span><span>Sincronizado automaticamente (${ALL_DATA.length} registros)</span>`;
+      } catch (err) {
+        const fallback = FALLBACK_DATA.map(it => ({
+          and: 0, u: '', pibid: 0, isBook: 0,
+          ...it,
+          k: classifyItem(it.t, it.m, '')
+        }));
+        ALL_DATA = markDuplicates(fallback);
+        statusEl.innerHTML = `<span class="sync-dot" style="background: var(--amber)"></span><span>Modo local (${ALL_DATA.length} registros)</span>`;
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DA INTERFACE
+    // =========================================================================
+    const state = {
+      tab: 'timeline',
+      tmode: 'matrix',
+      range: 'recent',
+      source: 'ALL',
+      dedup: true,
+      groupPibid: true,
+      selectedKws: [],
+      kwLogic: 'AND',
+      selectedYear: null,
+      search: '',
+      minEdge: 2,
+      hoveredNode: null
+    };
+
+    function getBaseItems() {
+      let list = [];
+      const pibidMembers = [];
+      let pibidInserted = false;
+
+      for (const item of ALL_DATA) {
+        if (state.dedup && item.dup && state.source !== 'B') continue;
+        if (state.groupPibid && item.pibid) {
+          const name = (item.m || '').split('|')[0].trim();
+          if (name) pibidMembers.push(name);
+          if (!pibidInserted) {
+            pibidInserted = true;
+            list.push({
+              id: 'pibid-group',
+              y: item.y,
+              s: 'O',
+              st: 'PIBID / Outras (agrupado)',
+              and: 0,
+              t: 'Programa Institucional de Iniciação à Docência (PIBID)',
+              m: '',
+              u: '',
+              k: ['formacao-professores'],
+              pibidGroup: true
+            });
+          }
+          continue;
+        }
+        list.push(item);
+      }
+
+      if (pibidInserted) {
+        const grp = list.find(i => i.pibidGroup);
+        if (grp) {
+          grp.st = `PIBID / Outras (${pibidMembers.length} orientandos)`;
+          grp.t = `Programa Institucional de Iniciação à Docência (PIBID — ${pibidMembers.length} estudantes)`;
+          grp.m = `${pibidMembers.join(', ')} | Licenciatura em Matemática — Ifes`;
+        }
+      }
+
+      if (state.source !== 'ALL') {
+        list = list.filter(i => i.s === state.source);
+      }
+      return list;
+    }
+
+    function getFilteredItems(baseItems) {
+      const term = norm(state.search.trim());
+      return baseItems.filter(it => {
+        if (state.selectedYear !== null && it.y !== state.selectedYear) return false;
+        if (state.selectedKws.length > 0) {
+          if (state.kwLogic === 'AND') {
+            if (!state.selectedKws.every(kw => it.k.includes(kw))) return false;
+          } else {
+            if (!state.selectedKws.some(kw => it.k.includes(kw))) return false;
+          }
+        }
+        if (term) {
+          const hay = norm(`${it.t} ${it.m} ${it.y} ${it.st} ${it.k.map(id => KW_MAP[id]?.label || '').join(' ')}`);
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 4. TOOLTIP
+    // =========================================================================
+    const tooltipEl = document.getElementById('tooltip');
+    function showTooltip(evt, htmlContent) {
+      tooltipEl.innerHTML = htmlContent;
+      tooltipEl.classList.add('visible');
+      moveTooltip(evt);
+    }
+    function moveTooltip(evt) {
+      const pad = 14;
+      const w = tooltipEl.offsetWidth || 230;
+      const h = tooltipEl.offsetHeight || 80;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+      if (y + h > window.innerHeight - 10) y = evt.clientY - h - pad;
+      tooltipEl.style.left = `${Math.max(8, x)}px`;
+      tooltipEl.style.top = `${Math.max(8, y)}px`;
+    }
+    function hideTooltip() {
+      tooltipEl.classList.remove('visible');
+    }
+
+    // =========================================================================
+    // 5. ABA 1: MATRIZ DE BOLHAS E CURVAS TEMPORAIS
+    // =========================================================================
+    function getYearsForRange(baseItems) {
+      const allYears = baseItems.map(i => i.y).filter(y => y > 0);
+      const maxY = Math.max(2026, ...allYears);
+      if (state.range === 'recent') {
+        const yrs = [];
+        for (let y = 2020; y <= maxY; y++) yrs.push(y);
+        return yrs;
+      }
+      const present = new Set(allYears);
+      const minY = Math.min(2007, ...allYears);
+      const yrs = [];
+      for (let y = minY; y <= maxY; y++) {
+        if (present.has(y) || y >= 2014) yrs.push(y);
+      }
+      return yrs;
+    }
+
+    function renderTimeline(baseItems) {
+      const container = document.getElementById('timeline-viz');
+      const years = getYearsForRange(baseItems);
+
+      if (state.tmode === 'lines') {
+        renderLineChart(container, baseItems, years);
+        return;
+      }
+
+      const labelW = 205;
+      const colW = state.range === 'recent' ? 74 : 44;
+      const totalColW = 54;
+      const rowH = 34;
+      const topPad = 36;
+      const bottomPad = 14;
+      const dividerGap = 14;
+
+      const prioKws = KEYWORDS.filter(k => k.priority);
+      const otherKws = KEYWORDS.filter(k => !k.priority);
+      const orderedKws = [...prioKws, ...otherKws];
+
+      let maxCell = 1;
+      const matrix = {};
+      const rowTotals = {};
+      for (const kw of orderedKws) {
+        matrix[kw.id] = {};
+        rowTotals[kw.id] = 0;
+        for (const y of years) {
+          const matches = baseItems.filter(it => it.y === y && it.k.includes(kw.id));
+          matrix[kw.id][y] = matches;
+          rowTotals[kw.id] += matches.length;
+          if (matches.length > maxCell) maxCell = matches.length;
+        }
+      }
+
+      const svgW = labelW + years.length * colW + totalColW + 16;
+      const svgH = topPad + orderedKws.length * rowH + dividerGap + bottomPad;
+
+      let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block; margin:0 auto; user-select:none;" role="img" aria-label="Matriz de palavras-chave por ano">`;
+
+      years.forEach((y, ci) => {
+        const cx = labelW + ci * colW + colW / 2;
+        const isYearSel = state.selectedYear === y;
+        svg += `<g class="year-hdr" data-year="${y}">`;
+        if (isYearSel) {
+          svg += `<rect x="${cx - 20}" y="6" width="40" height="22" rx="6" fill="#2b6cb0" />`;
+        }
+        svg += `<text x="${cx}" y="21" text-anchor="middle" font-size="12" font-weight="${isYearSel ? '700' : '600'}" fill="${isYearSel ? '#ffffff' : '#4a5568'}">${state.range === 'all' && colW < 48 ? "'" + String(y).slice(2) : y}</text>`;
+        svg += `</g>`;
+      });
+      svg += `<text x="${labelW + years.length * colW + totalColW / 2}" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#4a5568">Total</text>`;
+
+      orderedKws.forEach((kw, ri) => {
+        const extraY = ri >= prioKws.length ? dividerGap : 0;
+        const cy = topPad + ri * rowH + rowH / 2 + extraY;
+        const isKwSel = state.selectedKws.includes(kw.id);
+
+        if (ri === prioKws.length) {
+          const sepY = topPad + ri * rowH + dividerGap / 2;
+          svg += `<line x1="8" y1="${sepY}" x2="${svgW - 8}" y2="${sepY}" stroke="#cbd5e0" stroke-dasharray="4 4" stroke-width="1" />`;
+        }
+
+        if (isKwSel) {
+          svg += `<rect x="2" y="${cy - rowH / 2 + 2}" width="${svgW - 4}" height="${rowH - 4}" rx="8" fill="#ebf8ff" />`;
+        } else if (ri % 2 === 0) {
+          svg += `<rect x="2" y="${cy - rowH / 2 + 2}" width="${svgW - 4}" height="${rowH - 4}" rx="6" fill="#f7fafc" />`;
+        }
+
+        svg += `<g class="kw-row-label" data-kw="${kw.id}">`;
+        svg += `<circle cx="14" cy="${cy}" r="4.5" fill="${kw.color}" />`;
+        svg += `<text x="26" y="${cy + 4}" font-size="12" font-weight="${kw.priority || isKwSel ? '700' : '500'}" fill="${isKwSel ? '#2b6cb0' : '#1a202c'}">${kw.priority ? '★ ' : ''}${kw.short}</text>`;
+        svg += `</g>`;
+
+        years.forEach((y, ci) => {
+          const cx = labelW + ci * colW + colW / 2;
+          const items = matrix[kw.id][y];
+          const count = items.length;
+          if (count === 0) {
+            svg += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#cbd5e0" opacity="0.7" />`;
+          } else {
+            const minR = 8.5;
+            const maxR = Math.min(14.5, colW / 2 - 4);
+            const r = minR + (Math.sqrt(count) / Math.sqrt(maxCell)) * (maxR - minR);
+            const activeCell = state.selectedYear === y && state.selectedKws.includes(kw.id);
+            svg += `<g class="bubble-cell" data-kw="${kw.id}" data-year="${y}">`;
+            svg += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${kw.color}" opacity="${activeCell ? '1' : '0.9'}" stroke="${activeCell ? '#1a202c' : '#ffffff'}" stroke-width="${activeCell ? '2.5' : '1.5'}" />`;
+            svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${count}</text>`;
+            svg += `</g>`;
+          }
+        });
+
+        const totX = labelW + years.length * colW + totalColW / 2;
+        svg += `<text x="${totX}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">${rowTotals[kw.id]}</text>`;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+
+      container.querySelectorAll('.bubble-cell').forEach(el => {
+        const kwId = el.dataset.kw;
+        const yr = Number(el.dataset.year);
+        const matches = matrix[kwId][yr];
+        const byO = matches.filter(i => i.s === 'O').length;
+        const byP = matches.filter(i => i.s === 'P').length;
+        const byB = matches.filter(i => i.s === 'B').length;
+
+        el.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `
+            <div style="font-weight:700; margin-bottom:2px;">${KW_MAP[kwId].label} (${yr})</div>
+            <div style="color:#4a5568;">${matches.length} ${matches.length === 1 ? 'produção' : 'produções'}</div>
+            <div style="margin-top:4px;">
+              ${byO ? `<div>&bull; Orientações: <strong>${byO}</strong></div>` : ''}
+              ${byP ? `<div>&bull; Produtos: <strong>${byP}</strong></div>` : ''}
+              ${byB ? `<div>&bull; Publicações: <strong>${byB}</strong></div>` : ''}
+            </div>
+            <div style="margin-top:6px; color:#2b6cb0; font-weight:700;">Clique para listar abaixo</div>
+          `);
+        });
+        el.addEventListener('mousemove', moveTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+          if (state.selectedYear === yr && state.selectedKws.length === 1 && state.selectedKws[0] === kwId) {
+            state.selectedYear = null;
+            state.selectedKws = [];
+          } else {
+            state.selectedYear = yr;
+            state.selectedKws = [kwId];
+          }
+          renderAll();
+          document.getElementById('producoes-filtradas').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      container.querySelectorAll('.kw-row-label').forEach(el => {
+        const kwId = el.dataset.kw;
+        el.addEventListener('click', () => toggleKeyword(kwId));
+        el.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `<div style="font-weight:700;">${KW_MAP[kwId].label}</div><div style="color:#4a5568; margin-top:3px;">${KW_MAP[kwId].desc}</div><div style="margin-top:5px; color:#2b6cb0; font-weight:700;">Clique para filtrar por este tema</div>`);
+        });
+        el.addEventListener('mousemove', moveTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+      });
+
+      container.querySelectorAll('.year-hdr').forEach(el => {
+        const yr = Number(el.dataset.year);
+        el.addEventListener('click', () => {
+          state.selectedYear = state.selectedYear === yr ? null : yr;
+          renderAll();
+        });
+      });
+    }
+
+    function renderLineChart(container, baseItems, years) {
+      const prioKws = KEYWORDS.filter(k => k.priority);
+      const padL = 42, padR = 24, padT = 26, padB = 38;
+      const chartW = Math.max(540, years.length * 72);
+      const chartH = 270;
+      const svgW = padL + chartW + padR;
+      const svgH = padT + chartH + padB;
+
+      let maxVal = 1;
+      const series = prioKws.map(kw => {
+        const pts = years.map(y => {
+          const cnt = baseItems.filter(it => it.y === y && it.k.includes(kw.id)).length;
+          if (cnt > maxVal) maxVal = cnt;
+          return { y, cnt };
+        });
+        return { kw, pts };
+      });
+
+      const yMax = Math.max(4, Math.ceil(maxVal / 2) * 2);
+      const xPos = idx => padL + (years.length === 1 ? chartW / 2 : (idx / (years.length - 1)) * chartW);
+      const yPos = v => padT + chartH - (v / yMax) * chartH;
+
+      let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block; margin:0 auto; user-select:none;">`;
+
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const val = Math.round((yMax / ticks) * i);
+        const y = yPos(val);
+        svg += `<line x1="${padL}" y1="${y}" x2="${padL + chartW}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${i === 0 ? '' : '3 4'}" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="#718096">${val}</text>`;
+      }
+
+      years.forEach((y, idx) => {
+        const x = xPos(idx);
+        svg += `<text x="${x}" y="${padT + chartH + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="#4a5568">${years.length > 10 ? "'" + String(y).slice(2) : y}</text>`;
+      });
+
+      series.forEach(({ kw, pts }) => {
+        const dimmed = state.selectedKws.length > 0 && !state.selectedKws.includes(kw.id);
+        const d = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${xPos(idx).toFixed(1)} ${yPos(p.cnt).toFixed(1)}`).join(' ');
+        svg += `<path d="${d}" fill="none" stroke="${kw.color}" stroke-width="${dimmed ? '1.8' : '3'}" stroke-linecap="round" stroke-linejoin="round" opacity="${dimmed ? '0.22' : '0.92'}" />`;
+        pts.forEach((p, idx) => {
+          if (p.cnt === 0) return;
+          svg += `<circle class="bubble-cell line-pt" data-kw="${kw.id}" data-year="${p.y}" data-cnt="${p.cnt}" cx="${xPos(idx)}" cy="${yPos(p.cnt)}" r="${dimmed ? '4' : '5.5'}" fill="${kw.color}" stroke="#ffffff" stroke-width="2" opacity="${dimmed ? '0.32' : '1'}" />`;
+        });
+      });
+
+      svg += `</svg>`;
+
+      const legendHtml = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px;">
+          ${prioKws.map(kw => {
+        const active = state.selectedKws.includes(kw.id);
+        return `<button type="button" data-kw="${kw.id}" class="pill-btn line-legend-btn ${active ? 'active' : ''}" style="display:inline-flex; align-items:center; gap:6px;">
+              <span class="dot-swatch" style="background:${active ? '#ffffff' : kw.color}"></span>
+              ${kw.label}
+            </button>`;
+      }).join('')}
+        </div>
+      `;
+
+      container.innerHTML = svg + legendHtml;
+
+      container.querySelectorAll('.line-pt').forEach(el => {
+        const kwId = el.dataset.kw, yr = Number(el.dataset.year), cnt = Number(el.dataset.cnt);
+        el.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `<div style="font-weight:700;">${KW_MAP[kwId].label} (${yr})</div><div><strong>${cnt}</strong> ${cnt === 1 ? 'produção' : 'produções'}</div><div style="color:#2b6cb0; font-weight:700; margin-top:4px;">Clique para filtrar</div>`);
+        });
+        el.addEventListener('mousemove', moveTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+          state.selectedYear = yr;
+          state.selectedKws = [kwId];
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('.line-legend-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleKeyword(btn.dataset.kw));
+      });
+    }
+
+    // =========================================================================
+    // 6. ABA 2: MAPA DE PALAVRAS & REDE DE COOCORRÊNCIAS
+    // =========================================================================
+    function renderWordMapAndNetwork(baseItems) {
+      const kwCounts = {};
+      KEYWORDS.forEach(k => kwCounts[k.id] = 0);
+      baseItems.forEach(it => it.k.forEach(id => { if (kwCounts[id] !== undefined) kwCounts[id]++; }));
+
+      const maxCnt = Math.max(1, ...Object.values(kwCounts));
+      const cloudEl = document.getElementById('word-cloud');
+
+      const sorted = [...KEYWORDS].sort((a, b) => (b.priority - a.priority) || (kwCounts[b.id] - kwCounts[a.id]));
+
+      cloudEl.innerHTML = sorted.map(kw => {
+        const cnt = kwCounts[kw.id];
+        const ratio = cnt / maxCnt;
+        const fontSize = Math.round(12 + ratio * 10);
+        const padX = Math.round(10 + ratio * 7);
+        const padY = Math.round(5 + ratio * 4);
+        const active = state.selectedKws.includes(kw.id);
+        const dimmed = state.selectedKws.length > 0 && !active;
+
+        const style = active
+          ? `background:${kw.color}; color:#ffffff; border-color:${kw.color};`
+          : kw.priority
+            ? `background:${kw.color}16; color:#1a202c; border-color:${kw.color}88;`
+            : `background:#f7fafc; color:#2d3748; border-color:#cbd5e0;`;
+
+        return `<button type="button" data-kw="${kw.id}" class="cloud-tag ${dimmed ? 'dimmed' : ''}"
+          style="font-size:${fontSize}px; padding:${padY}px ${padX}px; ${style}">
+          ${kw.priority ? '<span aria-hidden="true">★</span>' : ''}
+          <span>${kw.label}</span>
+          <span class="cloud-count">(${cnt})</span>
+        </button>`;
+      }).join('');
+
+      cloudEl.querySelectorAll('.cloud-tag').forEach(btn => {
+        const kwId = btn.dataset.kw;
+        btn.addEventListener('click', () => toggleKeyword(kwId));
+        btn.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `<div style="font-weight:700;">${KW_MAP[kwId].label}</div><div style="color:#4a5568; margin-top:3px;">${KW_MAP[kwId].desc}</div><div style="margin-top:4px;"><strong>${kwCounts[kwId]}</strong> produções neste recorte</div>`);
+        });
+        btn.addEventListener('mousemove', moveTooltip);
+        btn.addEventListener('mouseleave', hideTooltip);
+      });
+
+      document.getElementById('selected-kw-hint').textContent = state.selectedKws.length
+        ? `${state.selectedKws.length} ${state.selectedKws.length === 1 ? 'tema selecionado' : 'temas selecionados'}`
+        : 'Nenhum tema selecionado';
+
+      // Rede de coocorrências
+      const activeKws = KEYWORDS.filter(k => kwCounts[k.id] > 0);
+      const edgesMap = {};
+      baseItems.forEach(it => {
+        for (let i = 0; i < it.k.length; i++) {
+          for (let j = i + 1; j < it.k.length; j++) {
+            const key = [it.k[i], it.k[j]].sort().join('|');
+            edgesMap[key] = (edgesMap[key] || 0) + 1;
+          }
+        }
+      });
+
+      const edges = Object.entries(edgesMap)
+        .map(([key, weight]) => {
+          const [a, b] = key.split('|');
+          return { a, b, weight };
+        })
+        .filter(e => e.weight >= state.minEdge);
+
+      const maxEdge = Math.max(1, ...edges.map(e => e.weight));
+      const W = 580, H = 430, cx = W / 2, cy = H / 2, R = 152;
+      const pos = {};
+      activeKws.forEach((kw, idx) => {
+        const angle = -Math.PI / 2 + (idx / activeKws.length) * Math.PI * 2;
+        pos[kw.id] = { x: cx + R * Math.cos(angle), y: cy + R * Math.sin(angle), angle };
+      });
+
+      const netEl = document.getElementById('network-viz');
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; height:auto; user-select:none;" role="img" aria-label="Rede de coocorrência entre palavras-chave">`;
+
+      edges.forEach(e => {
+        const p1 = pos[e.a], p2 = pos[e.b];
+        if (!p1 || !p2) return;
+        const mx = (p1.x + p2.x) / 2 * 0.72 + cx * 0.28;
+        const my = (p1.y + p2.y) / 2 * 0.72 + cy * 0.28;
+        const sw = 1.6 + (e.weight / maxEdge) * 6.4;
+        const isPairActive = state.selectedKws.includes(e.a) && state.selectedKws.includes(e.b);
+        const strokeCol = isPairActive ? '#2b6cb0' : '#718096';
+        const op = isPairActive ? 0.95 : (0.24 + (e.weight / maxEdge) * 0.36);
+
+        svg += `<path class="net-edge" data-a="${e.a}" data-b="${e.b}" data-w="${e.weight}"
+          d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}"
+          fill="none" stroke="${strokeCol}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" opacity="${op.toFixed(2)}" />`;
+      });
+
+      activeKws.forEach(kw => {
+        const p = pos[kw.id];
+        const cnt = kwCounts[kw.id];
+        const r = 9 + (Math.sqrt(cnt) / Math.sqrt(maxCnt)) * 13;
+        const isSel = state.selectedKws.includes(kw.id);
+        const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
+        const lx = p.x + cos * (r + 10);
+        const ly = p.y + sin * (r + 10) + 4;
+        const anchor = Math.abs(cos) < 0.22 ? 'middle' : (cos > 0 ? 'start' : 'end');
+
+        svg += `<g class="net-node" data-kw="${kw.id}">`;
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${kw.color}" stroke="${isSel ? '#1a202c' : '#ffffff'}" stroke-width="${isSel ? '3' : '2'}" />`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${cnt}</text>`;
+        svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="${kw.priority || isSel ? '700' : '500'}" fill="${isSel ? '#2b6cb0' : '#1a202c'}">${kw.short}</text>`;
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      netEl.innerHTML = svg;
+
+      netEl.querySelectorAll('.net-node').forEach(node => {
+        const kwId = node.dataset.kw;
+        node.addEventListener('mouseenter', evt => {
+          state.hoveredNode = kwId;
+          const neighbors = edges
+            .filter(e => e.a === kwId || e.b === kwId)
+            .sort((x, y) => y.weight - x.weight)
+            .slice(0, 4)
+            .map(e => `${KW_MAP[e.a === kwId ? e.b : e.a].short} (${e.weight})`);
+          showTooltip(evt, `
+            <div style="font-weight:700;">${KW_MAP[kwId].label} (${kwCounts[kwId]})</div>
+            ${neighbors.length ? `<div style="margin-top:4px; color:#4a5568;">Principais conexões:<br>${neighbors.join(' &bull; ')}</div>` : ''}
+            <div style="margin-top:5px; color:#2b6cb0; font-weight:700;">Clique para filtrar</div>
+          `);
+          updateNetworkHighlight(netEl, edges);
+        });
+        node.addEventListener('mousemove', moveTooltip);
+        node.addEventListener('mouseleave', () => {
+          state.hoveredNode = null;
+          hideTooltip();
+          updateNetworkHighlight(netEl, edges);
+        });
+        node.addEventListener('click', () => toggleKeyword(kwId));
+      });
+
+      netEl.querySelectorAll('.net-edge').forEach(edgeEl => {
+        const a = edgeEl.dataset.a, b = edgeEl.dataset.b, w = Number(edgeEl.dataset.w);
+        edgeEl.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `
+            <div style="font-weight:700;">${KW_MAP[a].short} + ${KW_MAP[b].short}</div>
+            <div style="margin-top:3px;"><strong>${w}</strong> ${w === 1 ? 'produção em comum' : 'produções em comum'}</div>
+            <div style="margin-top:5px; color:#2b6cb0; font-weight:700;">Clique para ver a interseção</div>
+          `);
+        });
+        edgeEl.addEventListener('mousemove', moveTooltip);
+        edgeEl.addEventListener('mouseleave', hideTooltip);
+        edgeEl.addEventListener('click', () => {
+          state.kwLogic = 'AND';
+          state.selectedKws = [a, b];
+          state.selectedYear = null;
+          renderAll();
+          document.getElementById('producoes-filtradas').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    function updateNetworkHighlight(netEl, edges) {
+      const hov = state.hoveredNode;
+      const maxEdge = Math.max(1, ...edges.map(e => e.weight));
+      netEl.querySelectorAll('.net-edge').forEach(el => {
+        const a = el.dataset.a, b = el.dataset.b, w = Number(el.dataset.w);
+        const isPairActive = state.selectedKws.includes(a) && state.selectedKws.includes(b);
+        const related = hov && (hov === a || hov === b);
+        const dim = hov && !related;
+        el.setAttribute('stroke', (isPairActive || related) ? '#2b6cb0' : '#718096');
+        el.setAttribute('opacity', isPairActive ? '0.95' : (dim ? '0.07' : (related ? '0.88' : (0.24 + (w / maxEdge) * 0.36).toFixed(2))));
+      });
+      netEl.querySelectorAll('.net-node').forEach(el => {
+        const id = el.dataset.kw;
+        const related = !hov || hov === id || edges.some(e => (e.a === hov && e.b === id) || (e.b === hov && e.a === id));
+        el.setAttribute('opacity', related ? '1' : '0.24');
+      });
+    }
+
+    // =========================================================================
+    // 7. ABA 3: CRUZAMENTO POR TIPO DE PRODUÇÃO
+    // =========================================================================
+    function renderSourcesBreakdown(baseItems) {
+      const container = document.getElementById('sources-viz');
+      const rows = KEYWORDS.map(kw => {
+        const matches = baseItems.filter(i => i.k.includes(kw.id));
+        return {
+          kw,
+          total: matches.length,
+          O: matches.filter(i => i.s === 'O').length,
+          P: matches.filter(i => i.s === 'P').length,
+          B: matches.filter(i => i.s === 'B').length
+        };
+      }).sort((a, b) => (b.kw.priority - a.kw.priority) || (b.total - a.total));
+
+      const maxTot = Math.max(1, ...rows.map(r => r.total));
+
+      container.innerHTML = `<div class="bars-table">
+        ${rows.map(r => {
+        const wO = (r.O / maxTot) * 100;
+        const wP = (r.P / maxTot) * 100;
+        const wB = (r.B / maxTot) * 100;
+        const isSel = state.selectedKws.includes(r.kw.id);
+        return `<div class="bar-row ${isSel ? 'selected' : ''}">
+            <button type="button" data-kw="${r.kw.id}" class="bar-label-btn src-kw-btn ${r.kw.priority ? 'priority' : ''}" title="${r.kw.label}">
+              ${r.kw.priority ? '★ ' : ''}${r.kw.label}
+            </button>
+            <div class="bar-track">
+              ${r.O ? `<div data-kw="${r.kw.id}" data-src="O" data-cnt="${r.O}" class="bar-seg src-seg" style="width:${wO}%; background:${SOURCE_META.O.color};">${r.O >= 2 ? r.O : ''}</div>` : ''}
+              ${r.P ? `<div data-kw="${r.kw.id}" data-src="P" data-cnt="${r.P}" class="bar-seg src-seg" style="width:${wP}%; background:${SOURCE_META.P.color};">${r.P >= 2 ? r.P : ''}</div>` : ''}
+              ${r.B ? `<div data-kw="${r.kw.id}" data-src="B" data-cnt="${r.B}" class="bar-seg src-seg" style="width:${wB}%; background:${SOURCE_META.B.color};">${r.B >= 2 ? r.B : ''}</div>` : ''}
+            </div>
+            <div class="bar-total">${r.total}</div>
+          </div>`;
+      }).join('')}
+      </div>`;
+
+      container.querySelectorAll('.src-kw-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleKeyword(btn.dataset.kw));
+      });
+      container.querySelectorAll('.src-seg').forEach(seg => {
+        const kwId = seg.dataset.kw, src = seg.dataset.src, cnt = seg.dataset.cnt;
+        seg.addEventListener('mouseenter', evt => {
+          showTooltip(evt, `<div style="font-weight:700;">${KW_MAP[kwId].label}</div><div>${SOURCE_META[src].name}: <strong>${cnt}</strong></div><div style="color:#2b6cb0; font-weight:700; margin-top:4px;">Clique para filtrar</div>`);
+        });
+        seg.addEventListener('mousemove', moveTooltip);
+        seg.addEventListener('mouseleave', hideTooltip);
+        seg.addEventListener('click', () => {
+          state.source = src;
+          state.selectedKws = [kwId];
+          state.selectedYear = null;
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. LISTA DE PRODUÇÕES FILTRADAS
+    // =========================================================================
+    function renderProductionsList(filteredItems) {
+      const listEl = document.getElementById('productions-list');
+      const emptyEl = document.getElementById('empty-list');
+      const countEl = document.getElementById('list-count');
+      const activeFiltersEl = document.getElementById('active-filters');
+      const clearBtn = document.getElementById('clear-filters-btn');
+
+      countEl.textContent = filteredItems.length;
+
+      const chips = [];
+      if (state.source !== 'ALL') {
+        chips.push(`<span class="active-chip">Fonte: ${SOURCE_META[state.source].name} <button type="button" data-rm="source" aria-label="Remover filtro de fonte">&times;</button></span>`);
+      }
+      if (state.selectedYear !== null) {
+        chips.push(`<span class="active-chip">Ano: ${state.selectedYear} <button type="button" data-rm="year" aria-label="Remover filtro de ano">&times;</button></span>`);
+      }
+      state.selectedKws.forEach(kwId => {
+        chips.push(`<span class="active-chip">${KW_MAP[kwId].label} <button type="button" data-rm-kw="${kwId}" aria-label="Remover palavra-chave">&times;</button></span>`);
+      });
+
+      const hasFilters = chips.length > 0 || state.search.trim() !== '';
+      activeFiltersEl.innerHTML = chips.length
+        ? chips.join('')
+        : `<span style="font-size:0.84rem; color:var(--muted);">Exibindo todas as produções do recorte atual (mais recentes primeiro)</span>`;
+      clearBtn.classList.toggle('hidden', !hasFilters);
+
+      activeFiltersEl.querySelectorAll('[data-rm="source"]').forEach(b => b.addEventListener('click', () => { state.source = 'ALL'; renderAll(); }));
+      activeFiltersEl.querySelectorAll('[data-rm="year"]').forEach(b => b.addEventListener('click', () => { state.selectedYear = null; renderAll(); }));
+      activeFiltersEl.querySelectorAll('[data-rm-kw]').forEach(b => b.addEventListener('click', () => toggleKeyword(b.dataset.rmKw)));
+
+      if (filteredItems.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.add('visible');
+        return;
+      }
+      emptyEl.classList.remove('visible');
+
+      const sorted = [...filteredItems].sort((a, b) => (b.y - a.y) || (a.id > b.id ? 1 : -1));
+
+      listEl.innerHTML = sorted.map(it => {
+        const sm = SOURCE_META[it.s];
+        const kwsHtml = it.k.length
+          ? it.k.map(id => {
+            const kw = KW_MAP[id];
+            const sel = state.selectedKws.includes(id);
+            return `<button type="button" data-kw="${id}" class="kw-mini card-kw-tag ${sel ? 'active' : ''}">
+                ${kw.priority ? '★ ' : ''}${kw.short}
+              </button>`;
+          }).join('')
+          : `<span style="font-size:0.76rem; color:var(--light-muted); font-style:italic;">Sem palavra-chave explícita no título</span>`;
+
+        return `<article class="prod-card">
+          <div>
+            <div class="badges-row">
+              <span class="badge badge-ano">${it.and ? 'Início ' : ''}${it.y}</span>
+              <span class="badge ${sm.badgeClass}">${sm.short} &bull; ${it.st}</span>
+              ${it.and ? `<span class="badge badge-andamento">Em andamento</span>` : ''}
+              ${(it.ab && state.dedup && state.source !== 'B') ? `<span class="badge badge-extra">+ Livro em Publicações</span>` : ''}
+            </div>
+            <h3>${it.t}</h3>
+            <p class="prod-meta">${it.m}</p>
+          </div>
+          <div class="prod-footer">
+            <div class="card-tags">${kwsHtml}</div>
+            ${it.u ? `<a href="${it.u}" target="_blank" rel="noopener" class="card-link">Acessar &#8599;</a>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+
+      listEl.querySelectorAll('.card-kw-tag').forEach(btn => {
+        btn.addEventListener('click', () => toggleKeyword(btn.dataset.kw));
+      });
+    }
+
+    // =========================================================================
+    // 9. CONTROLES E RENDERIZAÇÃO GERAL
+    // =========================================================================
+    function toggleKeyword(kwId) {
+      const idx = state.selectedKws.indexOf(kwId);
+      if (idx >= 0) state.selectedKws.splice(idx, 1);
+      else state.selectedKws.push(kwId);
+      renderAll();
+    }
+
+    function syncControlsUI() {
+      document.querySelectorAll('.source-btn').forEach(b => b.classList.toggle('active', b.dataset.source === state.source));
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+
+      document.getElementById('panel-timeline').classList.toggle('hidden', state.tab !== 'timeline');
+      document.getElementById('panel-wordmap').classList.toggle('hidden', state.tab !== 'wordmap');
+      document.getElementById('panel-sources').classList.toggle('hidden', state.tab !== 'sources');
+
+      document.querySelectorAll('.tmode-btn').forEach(b => b.classList.toggle('active', b.dataset.tmode === state.tmode));
+      document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === state.range));
+      document.querySelectorAll('.logic-btn').forEach(b => b.classList.toggle('active', b.dataset.logic === state.kwLogic));
+    }
+
+    function renderAll() {
+      syncControlsUI();
+      const baseItems = getBaseItems();
+      const filteredItems = getFilteredItems(baseItems);
+
+      document.getElementById('kpi-total').textContent = baseItems.length;
+      document.getElementById('kpi-filtered').textContent = filteredItems.length;
+      document.getElementById('kpi-years').textContent = new Set(baseItems.map(i => i.y).filter(Boolean)).size;
+
+      if (state.tab === 'timeline') renderTimeline(baseItems);
+      if (state.tab === 'wordmap') renderWordMapAndNetwork(baseItems);
+      if (state.tab === 'sources') renderSourcesBreakdown(baseItems);
+      renderProductionsList(filteredItems);
+    }
+
+    document.querySelectorAll('.source-btn').forEach(b => b.addEventListener('click', () => { state.source = b.dataset.source; renderAll(); }));
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderAll(); }));
+    document.querySelectorAll('.tmode-btn').forEach(b => b.addEventListener('click', () => { state.tmode = b.dataset.tmode; renderAll(); }));
+    document.querySelectorAll('.range-btn').forEach(b => b.addEventListener('click', () => { state.range = b.dataset.range; renderAll(); }));
+    document.querySelectorAll('.logic-btn').forEach(b => b.addEventListener('click', () => { state.kwLogic = b.dataset.logic; renderAll(); }));
+
+    document.getElementById('opt-dedup').addEventListener('change', e => { state.dedup = e.target.checked; renderAll(); });
+    document.getElementById('opt-pibid').addEventListener('change', e => { state.groupPibid = e.target.checked; renderAll(); });
+    document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+    document.getElementById('min-edge-slider').addEventListener('input', e => {
+      state.minEdge = Number(e.target.value);
+      document.getElementById('min-edge-val').textContent = state.minEdge;
+      renderAll();
+    });
+    document.getElementById('clear-filters-btn').addEventListener('click', () => {
+      state.source = 'ALL';
+      state.selectedKws = [];
+      state.selectedYear = null;
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      renderAll();
+    });
+
+    // Botão flutuante Voltar ao Topo
+    const floatingTopBtn = document.getElementById('floating-top-btn');
+    function onScrollUpdate() {
+      floatingTopBtn.classList.toggle('visible', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', onScrollUpdate, { passive: true });
+    onScrollUpdate();
+
+    // Inicializa carregando os dados das 3 páginas do portal
+    loadPortalData();
+  </script>
+
+</body>
+
+</html>
