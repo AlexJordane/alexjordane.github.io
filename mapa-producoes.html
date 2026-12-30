@@ -431,6 +431,13 @@
       color: #ffffff;
     }
 
+    .seg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--bg-soft);
+      color: var(--light-muted);
+    }
+
     .viz-scroll {
       width: 100%;
       overflow-x: auto;
@@ -1129,12 +1136,12 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <div class="segmented" role="group" aria-label="Tipo de gráfico temporal">
-            <button type="button" data-tmode="matrix" class="seg-btn tmode-btn active">Matriz de Bolhas</button>
-            <button type="button" data-tmode="lines" class="seg-btn tmode-btn">Curvas (Eixos Centrais)</button>
+            <button type="button" data-tmode="lines" class="seg-btn tmode-btn active">Curvas (Eixos Centrais)</button>
+            <button type="button" data-tmode="matrix" class="seg-btn tmode-btn">Matriz de Bolhas</button>
           </div>
           <div class="segmented" role="group" aria-label="Recorte de anos">
             <button type="button" data-range="recent" class="seg-btn range-btn active">2020–2026</button>
-            <button type="button" data-range="all" class="seg-btn range-btn">2007–2026</button>
+            <button type="button" data-range="all" class="seg-btn range-btn">Toda produção a partir de 2007</button>
           </div>
         </div>
       </div>
@@ -1300,7 +1307,7 @@
         priority: true,
         color: '#d97706',
         desc: 'Teoria da Atividade, Teoria Histórico-Cultural da Atividade (THCA), Teoria da Aprendizagem Expansiva e aprendizagem em Atividade.',
-        regex: /teoria da atividade|teoria historico-cultural|\bthc\b|aprendizagem expansiva|em atividade\b/
+        regex: /teoria da atividade|aprendizagem expansiva|em atividade\b/
       },
       {
         id: 'teoria-objetivacao',
@@ -1343,7 +1350,7 @@
         id: 'tecnologias-digitais',
         label: 'Tecnologias Digitais',
         short: 'Tecnologias Digitais',
-        priority: false,
+        priority: true,
         color: '#5a67d8',
         desc: 'GeoGebra, Mathigon, Scratch, Thunkable, Tinkercad, Minecraft, dispositivos móveis e ensino a distância.',
         regex: /geogebra|tecnologias digitais|tablet|smartphone|mathigon|dispositivos moveis|minecraft|scratch|thunkable|tinkercad|app inventor|software|a distancia/
@@ -1360,11 +1367,11 @@
       {
         id: 'teoria-historico-cultural',
         label: 'Teoria Histórico-Cultural',
-        short: 'Histórico-Cultural',
-        priority: false,
+        short: 'T. Histórico-Cultural',
+        priority: true,
         color: '#5a67d8',
         desc: 'Teoria e Psicologia Histórico-Cultural e desenvolvimento psíquico.',
-        regex: /historico-cultural|desenvolvimento psiquico/
+        regex: /historico-cultural|desenvolvimento psiquico|\bthc\b/
       },
       {
         id: 'geometria',
@@ -1725,7 +1732,7 @@
     // =========================================================================
     const state = {
       tab: 'timeline',
-      tmode: 'matrix',
+      tmode: 'lines',
       range: 'recent',
       source: 'ALL',
       dedup: true,
@@ -2412,7 +2419,19 @@
       document.getElementById('panel-sources').classList.toggle('hidden', state.tab !== 'sources');
 
       document.querySelectorAll('.tmode-btn').forEach(b => b.classList.toggle('active', b.dataset.tmode === state.tmode));
-      document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === state.range));
+
+      const onlyMatrix = state.tmode !== 'matrix';
+      if (onlyMatrix && state.range === 'all') {
+        state.range = 'recent';
+      }
+
+      document.querySelectorAll('.range-btn').forEach(b => {
+        const isAll = b.dataset.range === 'all';
+        b.disabled = isAll && onlyMatrix;
+        b.title = (isAll && onlyMatrix) ? 'Disponível apenas no modo Matriz de Bolhas' : '';
+        b.classList.toggle('active', b.dataset.range === state.range);
+      });
+
       document.querySelectorAll('.logic-btn').forEach(b => b.classList.toggle('active', b.dataset.logic === state.kwLogic));
     }
 
@@ -2434,7 +2453,11 @@
     document.querySelectorAll('.source-btn').forEach(b => b.addEventListener('click', () => { state.source = b.dataset.source; renderAll(); }));
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderAll(); }));
     document.querySelectorAll('.tmode-btn').forEach(b => b.addEventListener('click', () => { state.tmode = b.dataset.tmode; renderAll(); }));
-    document.querySelectorAll('.range-btn').forEach(b => b.addEventListener('click', () => { state.range = b.dataset.range; renderAll(); }));
+    document.querySelectorAll('.range-btn').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.range === 'all' && state.tmode !== 'matrix') return;
+      state.range = b.dataset.range;
+      renderAll();
+    }));
     document.querySelectorAll('.logic-btn').forEach(b => b.addEventListener('click', () => { state.kwLogic = b.dataset.logic; renderAll(); }));
 
     document.getElementById('opt-dedup').addEventListener('change', e => { state.dedup = e.target.checked; renderAll(); });
